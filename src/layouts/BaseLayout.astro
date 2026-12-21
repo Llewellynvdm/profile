@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import projects from "../data/projects.json";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -51,6 +52,12 @@ const person = {
     "Docker",
     "Developer tooling",
     "Model Context Protocol",
+    "WebAssembly",
+    "Enterprise resource planning",
+    "Dart and Flutter",
+    "Native desktop applications",
+    "Energy telemetry",
+    "Agent orchestration",
   ],
 };
 ---
@@ -144,7 +151,7 @@ const person = {
           >
           <a
             href={`${base}evidence/`}
-            data-command="all repositories public source evidence octoleo getbible joomengine truechristian"
+            data-command="all repositories public source evidence octoleo getbible joomengine truechristian kumwe erp"
             >Complete repository evidence</a
           >
           <a href={`${base}#timeline`} data-command="timeline career history">Timeline</a>
@@ -164,6 +171,16 @@ const person = {
             data-command="github source repositories"
             rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a
           >
+          {
+            projects.map((project) => (
+              <a
+                href={`${base}projects/${project.slug}/`}
+                data-command={[project.eyebrow, ...project.stack].join(" ")}
+              >
+                {project.name}
+              </a>
+            ))
+          }
         </nav>
         <p class="command-hint"><kbd>↑</kbd><kbd>↓</kbd> navigate <kbd>Enter</kbd> open</p>
       </form>

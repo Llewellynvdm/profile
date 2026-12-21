@@ -3,35 +3,35 @@
     "id": "jcb",
     "slug": "joomla-component-builder",
     "name": "Joomla Component Builder",
-    "eyebrow": "Generator platform · long-term stewardship",
-    "status": "Long-running maintained platform",
+    "eyebrow": "Compiler architecture · extension development",
+    "status": "6.2.1 stable · 6.3 alpha",
     "featured": true,
-    "summary": "A compiler-oriented development platform for generating native Joomla components, plugins, modules, and supporting code across multiple Joomla generations.",
-    "value": "JCB turns architecture, schemas, reusable code, and extension metadata into repeatable builds. Its significance is not a single component: it is the maintained system that produces and evolves families of systems.",
+    "summary": "Joomla Component Builder (JCB) turns editable data models, permissions and PHP code into native Joomla components, plugins and modules. Developers can also recover a model from an existing application.",
+    "value": "An extension can outlive the Joomla release it was built for. A team can import its structure, review proposed changes, reuse existing code and generate a package for a new target from the same definitions.",
     "role": "Founder, principal architect, lead developer and long-term maintainer",
-    "stack": ["PHP", "Joomla 3–6", "JavaScript", "SQL", "XML", "CLI", "Git"],
+    "stack": ["PHP", "Joomla 3–6", "JavaScript", "SQL", "XML", "JSON:API", "CLI", "Git"],
     "architecture": [
-      "Version-aware compilation separates shared intent from Joomla-generation-specific output.",
-      "Structured definitions drive extension generation instead of relying on one-off manual assembly.",
-      "Reusable Powers and Super Powers give generated systems stable references to shared implementation units.",
-      "Build, package, import/export, and repository-sync concerns are designed as parts of one lifecycle."
+      "The compiler resolves fields, views and dependencies in context, defers work until its inputs are known and assembles version-specific output.",
+      "Powers and Super Powers give reusable classes and interfaces stable identifiers across projects. The compiler resolves their namespaces and dependencies during each build.",
+      "Extrusion reconstructs editable definitions from component folders, SQL dumps and PHP libraries. It traces class dependencies and links recovered records to existing definitions.",
+      "The API generator creates JSON:API resources from enabled views, including relationships, filters, pagination and field permissions."
     ],
     "interfaces": [
-      "Joomla administration and command-line interfaces",
-      "Structured component, field, view, and extension definitions",
-      "Package and repository synchronization",
-      "Generated PHP, JavaScript, XML, SQL, and configuration assets"
+      "Joomla administration, command-line builds and Web Services",
+      "Component, field, view, module and plugin definitions",
+      "Blueprint import, export and synchronisation with Git repositories",
+      "Generated PHP, JavaScript, XML, SQL and installable Joomla packages"
     ],
     "decisions": [
-      "Encode repeatable architecture in generators while retaining version-specific output boundaries.",
-      "Treat backwards compatibility, upgrade paths, and long-term maintenance as first-class design constraints.",
-      "Separate reusable implementation units from any one generated extension."
+      "Parse imported SQL and PHP as source data so developers can preview a migration before applying it.",
+      "Let developers create, update or skip individual records and preserve existing customisations when they repeat an import.",
+      "Share compiler services across Joomla generations and keep version-specific templates separate."
     ],
     "quality": [
-      "Versioned releases and public change history",
-      "Generated output inspection and package validation",
-      "Sustained maintenance across Joomla generations",
-      "Extensive public documentation and contributor-facing material"
+      "Dry runs show changed records and flag ambiguous matches before import.",
+      "The JCB 6.2.1 release package lists 19 extensions, including the Web Services routing plugin.",
+      "The 6.3 alpha introduces dedicated Joomla 6 templates, native event subscriptions and Web Asset Manager integration.",
+      "The Contextual Compilation Architecture white paper follows a Hello World blueprint through generation and maps each step to source code."
     ],
     "evidenceLinks": [
       {
@@ -41,93 +41,652 @@
       {
         "label": "Project documentation",
         "url": "https://www.joomlacomponentbuilder.com/"
+      },
+      {
+        "label": "Compiler releases and Extrusion",
+        "url": "https://github.com/joomengine/Joomla-Component-Builder/blob/dev/CHANGELOG.md"
+      },
+      {
+        "label": "JCB 6.2.1 installer contents",
+        "url": "https://github.com/joomengine/pkg-component-builder/tree/v6.2.1"
+      },
+      {
+        "label": "Contextual Compilation Architecture",
+        "url": "https://github.com/joomengine/architecture/blob/main/DOCS/white-paper.md"
+      },
+      {
+        "label": "Developer guides and translations",
+        "url": "https://github.com/joomengine/jcb-documentation"
+      },
+      {
+        "label": "Service Directory blueprints",
+        "url": "https://github.com/joomengine/joomla-packages"
+      },
+      {
+        "label": "JCB availability directory · Rust",
+        "url": "https://github.com/vast-development-method/jcb-api"
       }
     ],
     "flagship": true,
     "rank": 1,
-    "keyEvidence": "959 attributable commits and 7.75M recorded changed lines in the dated identity-aware audit; public activity current through May 2026.",
-    "evidenceLimits": "Changed-line volume includes delivered generated output and is not a measure of manually typed lines, hours or quality.",
-    "reviewedTo": "2026-07-29"
+    "keyEvidence": "The July 2026 audit attributed 959 commits and 7.75 million changed lines through May. JCB 6.2, released in October, added Extrusion and JSON:API generation, followed by 6.2.1 in November.",
+    "evidenceLimits": "The July totals include generated output. They measure repository changes and cannot establish hours, manual typing or quality. The 6.3 work remains an alpha release.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "id": "playground",
+    "slug": "joomengine-playground",
+    "name": "JoomEngine Playground",
+    "eyebrow": "Joomla in the browser · desktop development",
+    "status": "Browser and desktop",
+    "featured": true,
+    "summary": "JoomEngine Playground runs Joomla, PHP and MariaDB in the browser. Developers can edit an extension, debug a PHP request, inspect database changes and hand over a complete site as a ZIP.",
+    "value": "A developer can share a working Joomla example through a link or a site archive. The recipient can open it locally, inspect the application, change its code and rebuild the extension.",
+    "role": "Platform architect, developer and maintainer",
+    "stack": [
+      "JavaScript",
+      "PHP",
+      "WebAssembly",
+      "MariaDB",
+      "PDO",
+      "IndexedDB",
+      "Joomla",
+      "JCB",
+      "C++",
+      "Playwright"
+    ],
+    "architecture": [
+      "A static deployment loads the selected Joomla and PHP versions. Browser workers run PHP requests and MariaDB queries through a native PDO driver.",
+      "JoomEngine Code shares the running site’s files with Joomla. The workbench connects the PHP debugger, Adminer and a local inbox for messages generated by the site.",
+      "The browser saves files and database state locally. JoomEngine Desktop uses native web views on Windows, macOS and Linux to reopen the workspace across sessions.",
+      "JoomEngine Leading Name brings together 11 demonstration forks. Each supplies site configuration, sample content and extension installers while sharing the tested Playground runtime."
+    ],
+    "interfaces": [
+      "Browser dashboard and JCB extension compiler",
+      "JoomEngine Code, PHP debugger, database inspector and local mail capture",
+      "Deployment recipes, downloadable installers and complete site archives",
+      "JavaScript embedding API and MCP workspace controls"
+    ],
+    "decisions": [
+      "Keep the editor and the running application on the same files so a developer can trace a change through a live request.",
+      "Keep demo branding, extension choices and update rules in each fork’s site directory so maintainers can update the shared engine independently.",
+      "Retain the previous verified demo when a replacement installer fails its checks."
+    ],
+    "quality": [
+      "Chromium and Firefox tests run Joomla with PHP, PDO and MariaDB and exercise installation, configuration, exports and recovery.",
+      "A persistence test creates a Joomla record and edits a configuration file, then checks both after a full page reload.",
+      "Deployment checks inspect the actual staged packages and retain browser diagnostics when an asset fails to load."
+    ],
+    "evidenceLinks": [
+      {
+        "label": "Playground source",
+        "url": "https://github.com/joomengine/playground"
+      },
+      {
+        "label": "Open Playground",
+        "url": "https://playground.joomengine.org/"
+      },
+      {
+        "label": "JoomEngine Code guide",
+        "url": "https://github.com/joomengine/playground/blob/main/docs/joomengine-code-user-guide.md"
+      },
+      {
+        "label": "Desktop application",
+        "url": "https://github.com/joomengine/joomengine"
+      },
+      {
+        "label": "Demo configuration and update rules",
+        "url": "https://github.com/joomengine/playground/blob/main/docs/fork-playground.md"
+      },
+      {
+        "label": "JoomEngine Leading Name",
+        "url": "https://joomengine.leading.name/"
+      },
+      {
+        "label": "The 11 demo forks",
+        "url": "https://github.com/leading-playground"
+      }
+    ],
+    "flagship": true,
+    "rank": 2,
+    "keyEvidence": "The same browser engine supports JCB development and 11 configured demos, including Kunena, Phoca Cart, Visforms, Patch Tester and JED Checker. The desktop client adds persistent workspaces and native packaging.",
+    "evidenceLimits": "Playground is a local development environment for trusted code. The demos count as one integration programme. The extension publishers retain credit for their applications.",
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "joomla-mcp",
     "slug": "joomla-mcp",
     "name": "Joomla MCP",
-    "eyebrow": "TypeScript · intelligent systems integration",
-    "status": "Public package · production certification gated",
+    "eyebrow": "Agent integration · Joomla administration",
+    "status": "PHP · TypeScript · Playground",
     "featured": true,
-    "summary": "A TypeScript MCP server that maps a source-catalogued Joomla Web Services surface into structured tools with guarded write operations.",
-    "value": "The project connects agent reasoning to a real application platform while keeping tool contracts, write permissions, audit concerns, and transport boundaries explicit.",
+    "summary": "The native JoomEngine MCP component lets agents work with Joomla and JCB under the site’s permissions. A separate workspace server operates Playground and helps agents build and test extension packages.",
+    "value": "A developer can review an agent’s proposed changes, follow a compiler job and retrieve its installer. A Joomla administrator controls which operations an agent can discover and execute.",
     "role": "Project architect, principal implementer and maintainer",
-    "stack": ["TypeScript", "MCP", "Node.js", "Joomla 6.1", "HTTP", "stdio"],
+    "stack": [
+      "PHP",
+      "Joomla 6",
+      "JCB",
+      "MCP",
+      "TypeScript",
+      "Node.js",
+      "HTTP",
+      "stdio",
+      "Playwright"
+    ],
     "architecture": [
-      "Route templates are catalogued from source and projected into MCP tools.",
-      "Read and write concerns are separated, with writes placed behind explicit guards.",
-      "Transport supports stdio and HTTP integration modes.",
-      "Companion and API layers isolate Joomla-specific behavior from protocol concerns."
+      "The original TypeScript server maps Joomla Web Services routes to typed tools. Its API and companion extension support hosted HTTP and local stdio deployments.",
+      "The native PHP component stores tool definitions in Joomla. It synchronises installed component APIs and JCB console commands with a catalogue that administrators can inspect and edit.",
+      "The HTTP plugin carries the Joomla API user’s permissions. The console plugin provides local commands, and a separate PHP client connects applications and stdio hosts to the remote server.",
+      "JCB background workers track jobs by user and return verified archives. The separate @joomengine/mcp server can open a browser or attach to an existing Playground or Desktop session."
     ],
     "interfaces": [
-      "Model Context Protocol tools",
-      "Joomla Web Services routes",
-      "stdio and HTTP transports",
-      "Companion extension boundary"
+      "Joomla administration, access controls and audit records",
+      "Authenticated Web Services, local console commands and the Composer client",
+      "JCB package operations, compilation, job status and downloadable archives",
+      "JoomEngine Skills workflows and a read-only Cloudflare guide"
     ],
     "decisions": [
-      "Catalogue routes from source instead of relying on an unverified manual list.",
-      "Make mutating operations visibly different and explicitly controlled.",
-      "Report validation status accurately; a catalogued route is not automatically a production-certified route."
+      "Discover registered routes and command inputs from each installation, preserving administrator changes when definitions refresh.",
+      "Require an approved plan for remote writes, prevent duplicate execution and read back the result.",
+      "Keep the choice of workspace separate from access to the site’s files and credentials."
     ],
     "quality": [
-      "Typed tool definitions",
-      "Guarded writes",
-      "Audit-aware design",
-      "Public validation status and known limits"
+      "The PHP implementation record lists installed tests, unresolved cases and limits for each action family.",
+      "The client repository tests installation as a Composer dependency and compatibility with specific server releases.",
+      "The Playground server tests workspace control and installation of the packaged npm distribution."
+    ],
+    "evidenceLinks": [
+      {
+        "label": "Native PHP server",
+        "url": "https://github.com/joomengine/mcp_component"
+      },
+      {
+        "label": "Implementation and test record",
+        "url": "https://github.com/joomengine/mcp_component/blob/main/docs/IMPLEMENTATION.md"
+      },
+      {
+        "label": "Joomla installer and plugins",
+        "url": "https://github.com/joomengine/mcp_package"
+      },
+      {
+        "label": "PHP client and stdio bridge",
+        "url": "https://github.com/joomengine/mcp_client"
+      },
+      {
+        "label": "Original TypeScript server",
+        "url": "https://github.com/joomengine/joomla-mcp"
+      },
+      {
+        "label": "Playground MCP server",
+        "url": "https://github.com/joomengine/mcp"
+      },
+      {
+        "label": "JoomEngine Skills",
+        "url": "https://github.com/joomengine/skills/blob/main/workflows/request-to-extension.md"
+      }
+    ],
+    "flagship": true,
+    "rank": 3,
+    "keyEvidence": "The July 2026 review of @joomengine/joomla-mcp 0.7.0 recorded 83 commits and 236 Joomla 6.1 route templates across 36 resource bases. The TypeScript project reached 0.8.1. Native package 1.0.12 bundles the PHP component and two plugins.",
+    "evidenceLimits": "The catalogue describes available operations. Production readiness depends on installed versions, permissions and the test evidence for each action. The native project tracks remaining live validation separately.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "id": "octovault",
+    "slug": "octovault-encrypted-storage-and-recovery",
+    "name": "OctoVault",
+    "eyebrow": "C · GNOME · encrypted storage and recovery",
+    "status": "Released v1.5.4",
+    "featured": true,
+    "summary": "OctoVault gives Ubuntu users a native GNOME application and CLI for protecting working folders, scheduling encrypted backups and restoring files on another computer.",
+    "value": "A user can protect a working directory inside a Tomb vault, recover an earlier file from a Restic snapshot or do both. Each has its own recovery path. Backups can run on a schedule or follow a vault opening or closing, including a plan that captures the closed encrypted container.",
+    "role": "Lead developer and maintainer of the GNOME application, system service and recovery workflows",
+    "stack": [
+      "C",
+      "GTK 4",
+      "libadwaita",
+      "D-Bus",
+      "systemd",
+      "Polkit",
+      "Bash",
+      "Tomb",
+      "Restic",
+      "FIDO2",
+      "OpenPGP"
+    ],
+    "architecture": [
+      "The desktop application and CLI submit asynchronous jobs to the same D-Bus service. The service identifies the caller and checks the account’s permissions and the authentication policy for the requested action.",
+      "A desktop session observer tracks locking and sleep. Application access, administrative permission and each vault’s own unlock requirements remain separate.",
+      "The folder protection workflow copies and verifies files inside the vault, configures Tomb folder mappings and checks the mounted result before removing the staged original. An interrupted operation retains material for recovery.",
+      "Restic handles versioned backups to local, SFTP, S3-compatible or REST storage. Recovery can target selected paths or an entire snapshot, with a preview of destination paths and overwrite behaviour.",
+      "The service uses encrypted systemd credentials for saved secrets. Separate settings govern personal access, backup schedules and renewed authentication for recovery details, restores and key changes."
+    ],
+    "interfaces": [
+      "GNOME and CLI",
+      "D-Bus service and Polkit",
+      "Tomb and Restic",
+      "Local or remote repositories"
+    ],
+    "decisions": [
+      "Keep both native storage formats usable independently so an operator can recover data with the original engines and the required keys or credentials.",
+      "Let users choose when to repeat authentication for sensitive actions. Keep system administration subject to its own approval even when the application opens without a prompt.",
+      "Distinguish a backup of files inside an open vault from a copy of the closed container. The plan records which form the user intends to recover."
+    ],
+    "quality": [
+      "Service tests exercise access checks, factor handling, session changes and the isolation of jobs between users.",
+      "GTK smoke tests run as a regular desktop user. Package tests cover installation, upgrade and removal on Ubuntu 24.04 and 26.04.",
+      "Recovery tests cover snapshot selection, restored files and interrupted folder protection. Users can run background repository checks and request a full read of stored data."
     ],
     "evidenceLinks": [
       {
         "label": "Source repository",
-        "url": "https://github.com/joomengine/joomla-mcp"
+        "url": "https://github.com/octoleo/octovault"
+      },
+      {
+        "label": "Version 1.5.4",
+        "url": "https://github.com/octoleo/octovault/releases/tag/v1.5.4"
+      },
+      {
+        "label": "Authorisation model",
+        "url": "https://github.com/octoleo/octovault/blob/main/docs/authorization.md"
+      },
+      {
+        "label": "Restore and recovery guide",
+        "url": "https://github.com/octoleo/octovault/blob/main/docs/recovery.md"
+      },
+      {
+        "label": "Service implementation",
+        "url": "https://github.com/octoleo/octovault/tree/main/src/service"
+      },
+      {
+        "label": "Integration tests",
+        "url": "https://github.com/octoleo/octovault/tree/main/tests"
       }
     ],
     "flagship": true,
-    "rank": 2,
-    "keyEvidence": "83 commits in the complete reviewed history; public @joomengine/joomla-mcp 0.7.0 package; 236 Joomla 6.1 Web Services route templates across 36 resource bases.",
-    "evidenceLimits": "Production certification remains explicitly gated; action families are not presented as universally production-verified.",
-    "reviewedTo": "2026-07-29"
+    "rank": 4,
+    "keyEvidence": "Version 1.5.4 adds action-specific authentication to a native client and service that already support personal and administrative scopes, vault events, scheduled backups and snapshot recovery.",
+    "evidenceLimits": "The engineering contribution covers the application, service and integration with Tomb and Restic. Recovery still requires the relevant keys or credentials. A compromised running root account can access active secrets and mounted data.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "id": "getbible-api",
+    "slug": "getbible-api",
+    "name": "GetBible API Manager",
+    "eyebrow": "Linux operations · versioned APIs · service deployment",
+    "status": "Manager 3.7.0 · Linux and Docker",
+    "featured": true,
+    "flagship": true,
+    "rank": 5,
+    "summary": "A deployment manager for GetBible’s public Scripture data, Query and Search services and MCP server, with a private dashboard for traffic, cache usage and capacity.",
+    "value": "An operator can add v3 search to a domain that already serves v2, test it before directing traffic to it and roll back that service independently. Readers using the older API can continue working throughout the change.",
+    "role": "Platform architect, deployment engineer and maintainer",
+    "stack": [
+      "Bash",
+      "Python",
+      "nginx",
+      "Gunicorn",
+      "systemd",
+      "Docker",
+      "React",
+      "Apache ECharts",
+      "OpenAPI",
+      "MCP",
+      "APT"
+    ],
+    "architecture": [
+      "Bash coordinates domain configuration and builds releases from versioned templates. A shared command interface supports scripted and interactive operation.",
+      "The static publisher copies changed files from Git and hard-links unchanged content into a new release tree. nginx switches to the completed tree in one operation.",
+      "Python Query and Search workers use Librarian and the local versioned data. Each deployment has its own systemd socket and Gunicorn workers.",
+      "The MCP server runs on its own domain. A separate management service hosts a React dashboard with traffic history, translation cache details and resource allocation."
+    ],
+    "interfaces": [
+      "Ubuntu APT package, Docker deployment and terminal menu",
+      "Static JSON, per-version OpenAPI descriptions and endpoint discovery",
+      "Query and Search v2 and v3, served side by side",
+      "GetBible MCP over Streamable HTTP",
+      "Private React dashboard, structured logs and Telegram notifications"
+    ],
+    "decisions": [
+      "Start candidate workers and check readiness before moving traffic. Let existing requests finish before shutting down the previous workers.",
+      "Stage a domain before publishing its DNS changes so operators can verify the installation and choose when it goes live.",
+      "Show the effect of a proposed CPU, memory or storage change before applying it to running services."
+    ],
+    "quality": [
+      "CLI tests for selecting the manager source and verifying the installed revision",
+      "Upgrade and recovery checks for individual services",
+      "Dashboard navigation tests and reproducible frontend builds",
+      "Package and integration tests for host and container deployment"
+    ],
+    "keyEvidence": "Llewellyn’s contributions include selective upgrades, capacity planning, recovery and Ubuntu packaging. The December 3.7.0 source integrates MCP 2.2.0 and separate reporting for its traffic.",
+    "evidenceLimits": "The manager has its own version numbering. Its source and tests document deployment behaviour. Actual traffic, availability and private dashboard data are outside this review.",
+    "reviewedTo": "2026-12-21",
+    "evidenceLinks": [
+      {
+        "label": "Source repository",
+        "url": "https://github.com/getbible/api"
+      },
+      {
+        "label": "Deployment architecture",
+        "url": "https://github.com/getbible/api/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "label": "Selective upgrades and recovery",
+        "url": "https://github.com/getbible/api/commit/412f1396e9a62a972dca88e2754a8c31568e66fc"
+      },
+      {
+        "label": "Hardware allocation",
+        "url": "https://github.com/getbible/api/commit/e9bf7c96a9585b93fcaef85e7c608181981dad97"
+      },
+      {
+        "label": "Ubuntu packaging",
+        "url": "https://github.com/getbible/api/commit/7dc0338ccc17dc265a4cad7e2271a7020f291781"
+      },
+      {
+        "label": "Management dashboard",
+        "url": "https://github.com/getbible/api/blob/main/docs/DASHBOARD.md"
+      },
+      {
+        "label": "Manager 3.7.0",
+        "url": "https://github.com/getbible/api/commit/81ace53df722fc8b7f6ace125964229e6aaf25a6"
+      }
+    ]
+  },
+  {
+    "id": "kumwe-cms",
+    "slug": "kumwe-cms-business-platform",
+    "name": "Kumwe App",
+    "eyebrow": "Content management · business applications",
+    "status": "Version 2.0.0 RC4 · formerly Kumwe CMS",
+    "featured": true,
+    "summary": "A CMS and business application platform that puts visual page design, typed records, approvals, reports and a client portal under a shared set of rules.",
+    "value": "A team can define a business record once and use it in an administrator screen, a client portal, an API or a scheduled job. Editors can also design pages, save a layout as a reusable content type and publish new revisions through the same application.",
+    "role": "Principal architect, lead implementer and maintainer",
+    "stack": [
+      "PHP 8.5",
+      "Mezzio",
+      "Laminas",
+      "Doctrine DBAL",
+      "Redis",
+      "TypeScript",
+      "Docker",
+      "OpenAPI",
+      "MCP"
+    ],
+    "architecture": [
+      "Business definitions describe fields, relationships, formulas, policies and actions. The runtime uses them to generate views and machine interfaces.",
+      "Content New and Content Edit open Studio for the selected item. The PHP host owns the editing session and uses Producer to validate requests and render published layouts.",
+      "Thirty Kumwe Composer packages supply reusable services and contracts. The native Engine extension handles exact calculations, formula plans and document validation.",
+      "Doctrine DBAL supports MariaDB, MySQL and PostgreSQL. Redis coordinates caching, locks and rate limits, while database queues manage leases, retries and recurring work.",
+      "Signed extensions contribute components, templates, languages, jobs and routes. The host compiles and checks the declared extensions without rebuilding the application image."
+    ],
+    "interfaces": [
+      "Studio in the administrator, with separate controls for fields, layouts and content",
+      "Client portal with isolated sessions and generated business views",
+      "Versioned REST and OpenAPI contracts, command-line tools and MCP operations",
+      "Extension SDK, demo profiles, workers, scheduler, inbox and outbox delivery, report exports"
+    ],
+    "decisions": [
+      "Keep authorization, validation and audit in the application services so interactive and automated actions follow the same rules.",
+      "Give saving an item, creating a reusable type and revising a type separate transactions. Check the expected revision before each write.",
+      "Allow extensions to supply custom handlers while limiting them to the operations declared in their signed manifests.",
+      "Pin Studio, Producer, the Extension SDK and the native Engine to compatible versions. Check each group of changes together before deployment."
+    ],
+    "quality": [
+      "The RC3 release record covers installation, deployment and resilience checks on MariaDB, MySQL and PostgreSQL, plus browser and recovery checks.",
+      "RC4 includes regression coverage for reopening Studio layouts saved by the first three release candidates after the theme assets changed.",
+      "PHPStan, coding standards, OpenAPI checks and unit and integration suites cover the PHP application and its published interfaces.",
+      "The Kumwe Interface Standard defines shared requirements for generated, administrator, portal, extension and template views."
+    ],
+    "evidenceLinks": [
+      {
+        "label": "Kumwe App source and installation",
+        "url": "https://github.com/kumwe/app"
+      },
+      {
+        "label": "Version 2.0.0 RC4 source",
+        "url": "https://github.com/kumwe/app/tree/v2.0.0-rc.4"
+      },
+      {
+        "label": "Studio authoring in RC4",
+        "url": "https://github.com/kumwe/app/blob/v2.0.0-rc.4/docs/studio-composition-authoring.md"
+      },
+      {
+        "label": "Application packages and native dependencies",
+        "url": "https://github.com/kumwe/app/blob/v2.0.0-rc.4/composer.json"
+      },
+      {
+        "label": "Release checks and remaining work",
+        "url": "https://github.com/kumwe/app/blob/v2.0.0-rc.4/docs/roadmap/STATUS.md"
+      },
+      {
+        "label": "Documentation index",
+        "url": "https://github.com/kumwe/app/blob/master/docs/README.md"
+      },
+      {
+        "label": "Architecture guide",
+        "url": "https://github.com/kumwe/app/blob/master/docs/architecture/README.md"
+      },
+      {
+        "label": "August 2026 source snapshot",
+        "url": "https://github.com/kumwe/app/commit/155a8a9aa9fd3c3aaf0a2acbb19fea58e0cb87fd"
+      }
+    ],
+    "flagship": true,
+    "rank": 6,
+    "keyEvidence": "Kumwe CMS continues as Kumwe App in the same repository. The 13 August 2026 snapshot recorded 331 attributable commits across 2,054 paths. The RC4 source integrates Studio beta.14, Producer 0.9.0, Extension SDK 0.4.2 and Engine 1.0.4.",
+    "evidenceLimits": "RC4 is a prerelease. The project plans to guarantee upgrades from stable 2.0.0. Full qualification of the authoring and publishing workflow remains open.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "id": "kumwe-studio",
+    "slug": "kumwe-studio",
+    "name": "Kumwe Studio",
+    "eyebrow": "Visual page building · structured content",
+    "status": "Public beta · browser playground available",
+    "featured": true,
+    "summary": "A page builder for creating reusable layouts and editing structured content. Authors can start with a blank page or adapt an existing design in their browser.",
+    "value": "A workshop organiser can add a registration field, move it on the page and try the resulting form. Changing the layout preserves the underlying values. A second workshop can reuse the design with its own dates, text and images.",
+    "role": "Visual editor architect and integration developer",
+    "stack": [
+      "TypeScript",
+      "Lit",
+      "Web Components",
+      "JSON Schema",
+      "HTML",
+      "CSS",
+      "Playwright",
+      "npm"
+    ],
+    "architecture": [
+      "Studio stores field definitions in a Model, layout and bindings in a Blueprint, and content values in an Entry. The host versions these separately.",
+      "A TypeScript command engine handles edits, validation, undo and redo independently of the browser. Lit components provide the canvas, outline, block library and inspector.",
+      "JSON Schemas and shared examples describe the documents and requests a host accepts. The host supplies identity, permissions, storage, media and publishing decisions.",
+      "The web renderer produces semantic HTML and CSS. Kumwe Producer implements the PHP path using the same versioned document format and test cases.",
+      "The public playground loads a released editor. A separate preview runs Producer through JoomEngine PHP WebAssembly in the browser."
+    ],
+    "interfaces": [
+      "Model, Blueprint and Content modes with visual and keyboard controls",
+      "Embeddable web components, media providers and a host preview interface",
+      "Portable project JSON, standalone starter and published npm packages",
+      "PHP rendering through Producer, including a browser-based demonstration"
+    ],
+    "decisions": [
+      "Keep reusable layouts separate from individual entries so an editor can publish a new design while retaining existing content.",
+      "Represent pasted markup as a limited set of structural elements and keep executable scripts and templates out of saved documents.",
+      "Let the host approve each save and allocate identities. This keeps the same editor usable in a CMS and in a self-contained demonstration.",
+      "Keep an independently versioned PHP preview available as the browser editor advances, pairing each renderer with a compatible Studio build."
+    ],
+    "quality": [
+      "The Studio test kit checks document schemas, commands, media operations, host requests and invalid input.",
+      "Playwright exercises the editor’s accessibility and the behaviour of published pages in a browser.",
+      "Producer verifies its pinned Studio schemas and runs the accompanying conformance cases against the PHP integration.",
+      "The playground includes examples for a Windhoek walking tour, workshop registration and a blank project, plus a downloadable starter."
+    ],
+    "evidenceLinks": [
+      {
+        "label": "Try the visual page builder",
+        "url": "https://studio.kumwe.net/"
+      },
+      {
+        "label": "Edit a workshop registration form",
+        "url": "https://studio.kumwe.net/?demo=contact"
+      },
+      {
+        "label": "Preview the PHP renderer in the browser",
+        "url": "https://studio.kumwe.net/php/"
+      },
+      {
+        "label": "Studio source and architecture",
+        "url": "https://github.com/kumwe/studio"
+      },
+      {
+        "label": "Coordinated package versions",
+        "url": "https://github.com/kumwe/studio/blob/main/studio-release.json"
+      },
+      {
+        "label": "PHP Producer source",
+        "url": "https://github.com/kumwe/producer"
+      },
+      {
+        "label": "Playground source and examples",
+        "url": "https://github.com/kumwe/studio-playground"
+      }
+    ],
+    "flagship": true,
+    "rank": 7,
+    "keyEvidence": "Studio documents 45 blocks and ten patterns. Its beta.21 manifest coordinates eight packages. Kumwe App RC4 embeds the earlier beta.14 editor through Producer 0.9.0, with separate actions for saving an item, creating a type and revising a type.",
+    "evidenceLimits": "Studio remains in beta. The public playground demonstrates browser editing and a matched PHP preview. Production support and the complete host qualification process remain open.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "id": "php-wasm",
+    "slug": "php-wasm-int64",
+    "name": "PHP-WASM int64 and MariaDB",
+    "eyebrow": "Runtime engineering · WebAssembly",
+    "status": "PHP 8.3–8.5 · PDO",
+    "featured": true,
+    "summary": "A WebAssembly distribution gives browser applications signed 64-bit PHP integers while keeping 32-bit memory addresses. A companion PDO driver connects PHP to MariaDB running in a browser worker.",
+    "value": "A Joomla application may use an integer that is too large for a 32-bit PHP build or for JavaScript to represent exactly as a Number. These integrations preserve those values as they move between PHP, JavaScript and the database.",
+    "role": "Runtime integration architect, patch author and database bridge developer",
+    "stack": [
+      "C",
+      "WebAssembly",
+      "PHP",
+      "Emscripten",
+      "Vrzno",
+      "JavaScript",
+      "BigInt",
+      "PDO",
+      "MariaDB",
+      "Bash",
+      "Docker",
+      "Playwright"
+    ],
+    "architecture": [
+      "The build applies reviewed patches to pinned versions of PHP, Vrzno and Sean Morris’s PHP-WASM runtime. It widens Zend integer types and preserves the wasm32 pointer model.",
+      "The JavaScript bridge represents large PHP integers as BigInt. Size and offset conversions check the available range before narrowing to 32 bits.",
+      "Each distribution includes compatible headers and extension modules. A distinct Zend application binary interface identifies modules built for the 64-bit integer model.",
+      "A native PDO driver transfers queries to a dedicated worker running MariaDB through lite4mariadb. Separate sessions preserve connection state and transactions."
+    ],
+    "interfaces": [
+      "Embedded, CGI, command-line and phpdbg runtimes",
+      "PHP and JavaScript integer exchange through Vrzno",
+      "PDO MySQL connections and the mariadb.v1 worker protocol",
+      "InnoDB checkpoints and IndexedDB persistence"
+    ],
+    "decisions": [
+      "Keep memory addresses at 32 bits so the runtime can run in browsers without Memory64 support.",
+      "Reject incompatible extension binaries even when they have the same PHP API version.",
+      "Preserve binary data and exact numeric text across the database protocol. Checkpoint InnoDB before saving a site to browser storage."
+    ],
+    "quality": [
+      "Runtime fixtures cover integer limits, overflow, serialisation, array keys and memory-size conversions across PHP 8.3, 8.4 and 8.5.",
+      "Playwright tests exercise the compiled runtimes in Chromium, Firefox and WebKit, including values beyond JavaScript’s safe integer range.",
+      "Source pins, checksums and archive inventories identify the inputs and modules in each distribution. The bridge tests exercise MariaDB through native PDO."
+    ],
+    "evidenceLinks": [
+      {
+        "label": "PHP-WASM int64 source",
+        "url": "https://github.com/joomengine/php-wasm-int64"
+      },
+      {
+        "label": "Integer model and extension compatibility",
+        "url": "https://github.com/joomengine/php-wasm-int64/blob/main/docs/architecture.md"
+      },
+      {
+        "label": "Runtime validation",
+        "url": "https://github.com/joomengine/php-wasm-int64/blob/main/docs/validation.md"
+      },
+      {
+        "label": "MariaDB bridge and PDO driver",
+        "url": "https://github.com/joomengine/mariadb-wasm-bridge"
+      },
+      {
+        "label": "PHP and Joomla integration",
+        "url": "https://github.com/joomengine/mariadb-wasm-bridge/blob/main/docs/integration.md"
+      },
+      {
+        "label": "Upstream PHP-WASM runtime",
+        "url": "https://github.com/seanmorris/php-wasm"
+      },
+      {
+        "label": "Upstream lite4mariadb engine",
+        "url": "https://github.com/shyim/lite4mariadb"
+      }
+    ],
+    "flagship": true,
+    "rank": 8,
+    "keyEvidence": "The project maintains PHP builds for three minor versions, a JavaScript integer bridge and matching native extension headers. JoomEngine Playground combines these releases with the MariaDB bridge to run Joomla in a browser.",
+    "evidenceLimits": "The 64-bit designation applies to PHP integers. Memory addresses remain 32-bit. The engineering contribution covers patches, build tooling, the bridge, native driver and tests, with upstream runtime and database authors credited separately.",
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "octojoom",
     "slug": "octojoom-shell-deployment-platform",
     "name": "OctoJoom",
-    "eyebrow": "Shell · Docker · cross-platform operations",
-    "status": "Maintained public platform",
+    "eyebrow": "Bash · Docker · cross-platform operations",
+    "status": "Released v3.9.3",
     "featured": true,
-    "summary": "A substantial Bash control plane for deploying and managing Dockerized Joomla and OpenSSH development environments across Linux, macOS, and Windows.",
-    "value": "OctoJoom demonstrates Shell engineering as product engineering: operating-system detection, dependency management, persistent configuration, interactive and non-interactive control paths, container lifecycle, update behavior, and clean removal are designed as one maintained system.",
+    "summary": "OctoJoom deploys, clones and migrates Dockerised Joomla and OpenSSH environments across Linux, macOS and Windows from a terminal menu or a script.",
+    "value": "A Joomla site includes its database, files, environment settings and routing. OctoJoom moves these pieces together and asks for the settings that belong to the new host. An operator can also clone a site locally for development while keeping the original installation intact.",
     "role": "Creator, principal Bash engineer and long-term maintainer",
-    "stack": ["Bash", "Docker", "Docker Compose", "OpenSSH", "whiptail", "ShellCheck"],
+    "stack": [
+      "Bash",
+      "Docker Compose",
+      "OpenSSH",
+      "Traefik",
+      "Portainer",
+      "Docker",
+      "whiptail",
+      "rsync",
+      "ACME",
+      "ShellCheck"
+    ],
     "architecture": [
-      "A command dispatcher supports both interactive whiptail operation and explicit flags for repeatable automation.",
-      "Persistent environment configuration separates remembered deployment intent from executable Shell logic.",
-      "Joomla and OpenSSH container concerns are modelled as related but distinct deployment types.",
-      "Operating-system detection selects supported installation and dependency paths while keeping one public command surface."
+      "A shared command dispatcher handles whiptail menus and explicit CLI flags. Operating system detection selects installation and dependency checks for the host.",
+      "Persistent configuration records project settings separately from the Bash code. Joomla and OpenSSH services have distinct deployment paths.",
+      "A clone copies the Compose definition, environment values and project data. A shared lock prevents a clone and migration from altering the same source at once.",
+      "For a complete migration, OctoJoom stops the running containers, takes a consistent copy and restarts those containers. It transfers a private archive over SSH and checks its digest on both hosts.",
+      "The destination adapts service names, routing, paths and ownership to the new project while preserving database credentials and the Joomla application secret."
     ],
     "interfaces": [
-      "Interactive terminal menus",
-      "Direct CLI flags and environment values",
+      "Terminal menus and CLI flags",
+      "Project configuration",
       "Docker Engine and Compose",
-      "Joomla and OpenSSH container boundaries"
+      "OpenSSH and rsync"
     ],
     "decisions": [
-      "Keep the operational logic inspectable in Shell and validate it with ShellCheck.",
-      "Provide one tool for guided human use and unattended automation instead of maintaining separate implementations.",
-      "Treat update and uninstall behavior as product lifecycle features."
+      "Use a common implementation for guided setup and unattended operation so fixes reach both paths.",
+      "Include only the environment values referenced by the selected project in a migration. Keep host credentials and certificate storage on their respective machines.",
+      "Offer file copying and complete container cloning as separate operations. Expose updates and selective removal through the same CLI."
     ],
     "quality": [
-      "ShellCheck-gated public source",
-      "Documented Linux, macOS, and Windows paths",
-      "Dry, update, help, and selective-uninstall behaviors",
-      "Public maintenance history since 2021"
+      "ShellCheck and automated command, configuration and menu tests cover the Bash implementation.",
+      "The test suite exercises Linux, macOS and Windows paths and includes Docker clone and migration tests on Ubuntu.",
+      "Dry runs and command help let operators inspect options before making changes.",
+      "Ubuntu 24.04 and 26.04 package checks exercise installation and upgrades through APT."
     ],
     "evidenceLinks": [
       {
@@ -135,49 +694,72 @@
         "url": "https://github.com/octoleo/octojoom"
       },
       {
-        "label": "Octoleo organization",
+        "label": "Version 3.9.3",
+        "url": "https://github.com/octoleo/octojoom/releases/tag/v3.9.3"
+      },
+      {
+        "label": "Tests and platform coverage",
+        "url": "https://github.com/octoleo/octojoom/blob/master/tests/README.md"
+      },
+      {
+        "label": "Playground import on staging",
+        "url": "https://github.com/octoleo/octojoom/blob/staging/docs/PLAYGROUND-DEPLOY.md"
+      },
+      {
+        "label": "OctoLeo organisation",
         "url": "https://github.com/octoleo"
       }
     ],
     "flagship": true,
-    "rank": 3,
-    "keyEvidence": "71 authored commits, approximately 6,573 lines of Bash across 175 functions, with public evidence from May 2021 to February 2026.",
-    "evidenceLimits": "GitHub is the selected public copy of the company source and is counted once.",
-    "reviewedTo": "2026-07-29"
+    "rank": 9,
+    "keyEvidence": "The July 2026 review recorded 71 authored commits and about 6,573 lines of Bash across 175 functions from May 2021 to February 2026. Subsequent releases added complete container cloning, verified migration archives and signed APT distribution.",
+    "evidenceLimits": "The public GitHub copy represents one company source lineage. Playground ZIP deployment to new and existing sites is documented on the staging branch, separately from the 3.9.3 release.",
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "joomengine-containers",
     "slug": "joomengine-container-release-engine",
     "name": "JoomEngine container release engine",
-    "eyebrow": "Shell · deterministic image production",
-    "status": "Current source-reviewed build system",
+    "eyebrow": "Docker · multi-platform image publication",
+    "status": "Maintained build system",
     "featured": true,
-    "summary": "The official Shell-based Docker image build system for Joomla Component Builder, generating build matrices, manifests, tags, and published images from upstream release evidence.",
-    "value": "The system makes container publication auditable. Release discovery, integrity hashes, Joomla/PHP/runtime expansion, stable and prerelease tag leadership, generated build contexts, state tracking, and registry publication are implemented in reviewable Shell rather than hidden inside CI YAML.",
+    "summary": "JoomEngine builds official Joomla Component Builder images for the Linux architectures supported by each Joomla base, with optional development tools and MCP integration.",
+    "value": "A developer can choose a Joomla and PHP combination, opt into the Model Context Protocol package and switch development tools on independently. The release engine records the exact packages and base image behind each tag so maintainers can trace a running installation back to its inputs.",
     "role": "Creator, lead architect and maintainer",
-    "stack": ["Bash", "Docker", "AWK", "jq", "NDJSON", "GitHub Actions"],
+    "stack": [
+      "Bash",
+      "Docker",
+      "GitHub Actions",
+      "jq",
+      "NDJSON",
+      "XMLStarlet",
+      "AWK",
+      "Docker Hub",
+      "MCP"
+    ],
     "architecture": [
-      "Upstream JCB release XML is converted into verified release inputs with required SHA-512 hashes.",
-      "A declarative compatibility matrix expands Joomla versions, PHP versions, and Apache/FPM runtime variants.",
-      "Generated Docker contexts remain output; authoritative behavior lives in the Shell engine and templates.",
-      "An NDJSON manifest records each independently buildable image and its complete tag set."
+      "A Bash tool reads JSON targets for Joomla and JCB independently and expands the selected PHP versions, Apache or FPM runtimes, image profiles and optional MCP package.",
+      "The release resolver reads update XML and requires versioned package URLs and SHA-512 checksums. The build verifies the upstream image index and its supported Linux platforms.",
+      "The generator writes Dockerfiles and an NDJSON manifest with the package versions, base image digest and complete tag set for each build.",
+      "The image uses the official Joomla startup process to install the verified JCB and optional MCP packages on first launch.",
+      "The publisher records successful builds and registry digests. After an interruption it checks the existing multi-platform images and resumes publication of the remaining aliases."
     ],
     "interfaces": [
-      "JCB release and update metadata",
-      "Declarative version configuration",
-      "Docker build contexts and registry tags",
-      "NDJSON build manifest and GitHub Actions"
+      "Joomla and JCB release metadata",
+      "JSON targets and NDJSON manifest",
+      "Docker build contexts",
+      "Docker Hub image tags"
     ],
     "decisions": [
-      "Keep CI thin so the exact production behavior can be executed and reviewed locally.",
-      "Refuse releases without integrity hashes and prevent tag collisions between stable and prerelease channels.",
-      "Track processed build combinations to avoid unnecessary registry work."
+      "Keep release selection and Dockerfile generation in locally executable Bash so maintainers can inspect a proposed build before publication.",
+      "Reserve stable aliases for the configured default target. Give preview releases and additional Joomla targets distinct tags to prevent collisions.",
+      "Track published image digests so a temporary registry limit does not force the build farm to repeat a completed build."
     ],
     "quality": [
-      "Locally reproducible build engine",
-      "Dry-run, quiet, force, and build-only modes",
-      "Deterministic tagging policy",
-      "Machine-readable build manifest"
+      "The local CLI supports dry runs, quiet output, forced regeneration and build-only runs.",
+      "Tests cover release discovery, package compatibility, generated contexts, tag ownership and saved build state.",
+      "Manifest-driven smoke tests cover AMD64 and sample ARM64 images, installed extensions, console commands and restart behaviour.",
+      "Where a matching standard image exists, tests switch a development site back while preserving the database and volume."
     ],
     "evidenceLinks": [
       {
@@ -187,32 +769,41 @@
       {
         "label": "Published images",
         "url": "https://hub.docker.com/r/octoleo/joomengine"
+      },
+      {
+        "label": "Deployment guide",
+        "url": "https://github.com/octoleo/joomengine/blob/master/docker/README.md"
+      },
+      {
+        "label": "Resumable publication",
+        "url": "https://github.com/octoleo/joomengine/pull/7"
       }
     ],
     "flagship": true,
-    "rank": 4,
-    "keyEvidence": "Hash-gated release discovery, generated manifests, tag leadership and automated container publication are documented in current source.",
-    "evidenceLimits": "Large change totals include generated image contexts and are not interpreted as hand-authored churn.",
-    "reviewedTo": "2026-07-28"
+    "rank": 10,
+    "keyEvidence": "The public release engine covers PHP 8.5 on Joomla 6, standard and development profiles, optional MCP packages, multi-platform manifests and recovery from interrupted tag publication.",
+    "evidenceLimits": "The July 2026 activity snapshot includes generated Dockerfiles. Its line totals combine generated output with authored source. The JoomEngine Docker fork shares this build lineage.",
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "librarian",
     "slug": "getbible-librarian",
     "name": "GetBible Librarian",
     "eyebrow": "Python library · reference resolution · Unicode search",
-    "status": "Source-reviewed production library",
+    "status": "Python library · 3.1.1",
     "featured": true,
     "flagship": true,
-    "rank": 5,
-    "summary": "A Python library for Bible-reference resolution, Scripture retrieval and Unicode-aware search, with bounded behaviour, verified caching, PyPI distribution and separate Query and Search service integration.",
-    "value": "Librarian provides a dependable application boundary over remote Scripture data: references are normalized, retrieval is validated, caches are controlled and search remains bounded across multilingual text.",
+    "rank": 11,
+    "summary": "A Python library that resolves Scripture references, retrieves verses and searches multilingual text, with verified caches and a shared response format for Query and Search.",
+    "value": "A reader can search several translations or request a group of passages through one Python interface. Version 3 limits translation metadata in both result types to six fields, keeping responses predictable across editions.",
     "role": "Original author, principal architect and maintainer",
     "stack": ["Python", "PyPI", "Unicode", "HTTP APIs", "Caching", "YAML", "CI"],
     "architecture": [
       "Reference parsing and normalization are separated from retrieval and search concerns.",
       "A public Python API coordinates local models, verified cache state and remote Query/Search services.",
       "Service adapters keep transport, timeout and response validation outside domain-level operations.",
-      "Configuration and cache boundaries support both embedded-library use and production service integration."
+      "Configuration and cache boundaries support both embedded-library use and production service integration.",
+      "A six-field translation record keeps reference and search responses consistent while the full source metadata remains available separately."
     ],
     "interfaces": [
       "Published Python package and typed application API",
@@ -221,7 +812,7 @@
       "Structured Scripture, reference and search-result models"
     ],
     "decisions": [
-      "Keep retrieval and full-text search as explicit service boundaries instead of hiding network behaviour inside domain objects.",
+      "Keep retrieval and full-text search behind explicit services so callers can set timeouts and handle network failures.",
       "Normalize multilingual references and Unicode text before bounded search operations.",
       "Verify responses and cache state before making data available to callers."
     ],
@@ -229,11 +820,12 @@
       "Release gates and packaged-distribution checks",
       "Cache-integrity and response validation",
       "Bounded search and Unicode regression coverage",
-      "Operational documentation for service integration"
+      "Operational documentation for service integration",
+      "Live API integration checks and a documented migration path from version 2"
     ],
-    "keyEvidence": "33 commits in the current reviewed history; release gates, caching, API integration and operations documentation were source-reviewed through July 2026.",
-    "evidenceLimits": "Earlier line totals were retired rather than mixed with a newer repository history.",
-    "reviewedTo": "2026-07-29",
+    "keyEvidence": "The 20 July 2026 review covered 33 commits, including cache verification, packaging and service integration. Version 3.0 introduced the six-field contract and 3.1.1 supports deeply nested source metadata.",
+    "evidenceLimits": "The 33 commits describe the July review. The later release notes document changes by the wider GetBible team.",
+    "reviewedTo": "2026-12-21",
     "evidenceLinks": [
       {
         "label": "Source repository",
@@ -242,74 +834,16 @@
       {
         "label": "PyPI package",
         "url": "https://pypi.org/project/getbible/"
+      },
+      {
+        "label": "Version 3 migration",
+        "url": "https://github.com/getbible/librarian/pull/27"
+      },
+      {
+        "label": "Librarian 3.1.1",
+        "url": "https://github.com/getbible/librarian/releases/tag/v3.1.1"
       }
     ]
-  },
-  {
-    "id": "kumwe-cms",
-    "slug": "kumwe-cms-business-platform",
-    "name": "Kumwe CMS",
-    "eyebrow": "Modern CMS · business application platform",
-    "status": "Active public platform · current source reviewed",
-    "featured": true,
-    "summary": "A modern content-management system and typed business application platform whose administrator, portal, REST, CLI, MCP, worker, and scheduler surfaces share the same application rules.",
-    "value": "Kumwe unifies governed publishing and business operations without splitting policy across channels. Managed content, typed business definitions, generated operational surfaces, extension delivery, approvals, audit, and durable automation all pass through shared application services.",
-    "role": "Principal architect, lead implementer and maintainer",
-    "stack": [
-      "PHP 8.5",
-      "Mezzio",
-      "Joomla Framework",
-      "Doctrine DBAL",
-      "Redis",
-      "TypeScript",
-      "Docker",
-      "MCP"
-    ],
-    "architecture": [
-      "Content management and the typed business runtime share application services, so administrator, portal, REST, CLI, MCP, worker, and scheduler paths enforce the same rules.",
-      "Business definitions declare typed entities, relationships, views, actions, safe formulas, policies, and approvals from which operational surfaces and contracts are generated.",
-      "A signed extension pipeline installs plugins, components, templates, and languages into a compiled and verified runtime without rebuilding the application image.",
-      "Doctrine DBAL provides one portable persistence boundary across MariaDB, MySQL, and PostgreSQL, while Redis supplies cache, locks, rate limits, and coordination.",
-      "Database-backed queues, leases, bounded retries, recurring schedules, inbox/outbox delivery, and isolated portal sessions make automation and external integration explicit runtime capabilities."
-    ],
-    "interfaces": [
-      "Graphical administrator and isolated client portal",
-      "Versioned REST/OpenAPI, CLI, and MCP contracts",
-      "Installable extensions, templates, and demo profiles",
-      "Workers, scheduler, queues, reports, events, and integration SDK"
-    ],
-    "decisions": [
-      "Apply one authorization, validation, workflow, and audit model across every delivery channel instead of maintaining divergent browser and API behavior.",
-      "Generate business surfaces from typed definitions while retaining extension-owned custom handlers for domain-specific behavior.",
-      "Install extensions through a signed, compiled, verified lifecycle rather than coupling extension delivery to application-image rebuilds.",
-      "Keep persistence portable and production automation durable through explicit database, Redis, queue, lease, retry, and recovery boundaries."
-    ],
-    "quality": [
-      "Architecture and dependency policy enforced by the merge gate",
-      "PHPStan at maximum level, PSR-12 checks, API documentation checks, and unit/integration suites",
-      "Compiled OpenAPI contract verification and browser regression coverage",
-      "The same services and migrations exercised across MariaDB, MySQL 8.4, and PostgreSQL 17",
-      "Normative Kumwe Interface Standard for administrator, portal, generated, extension, and template surfaces"
-    ],
-    "evidenceLinks": [
-      {
-        "label": "Source repository and opening brief",
-        "url": "https://github.com/kumwe/cms"
-      },
-      {
-        "label": "Documentation index",
-        "url": "https://github.com/kumwe/cms/blob/master/docs/README.md"
-      },
-      {
-        "label": "Architecture guide",
-        "url": "https://github.com/kumwe/cms/tree/master/docs/architecture"
-      }
-    ],
-    "flagship": true,
-    "rank": 6,
-    "keyEvidence": "The 13 August 2026 master snapshot contains 331 attributable commits across 2,054 unique paths and documents a working CMS and business runtime with governed content, typed definitions, generated administrator and portal surfaces, REST/OpenAPI, CLI, MCP, signed extensions, durable automation, and three supported SQL engines.",
-    "evidenceLimits": "The project is active and evolving; this brief follows current public documentation and does not invent adoption, deployment-scale, performance, or production-certification claims.",
-    "reviewedTo": "2026-08-13"
   },
   {
     "id": "joomla-docker",
@@ -318,29 +852,31 @@
     "eyebrow": "Official images · release operations",
     "status": "Official Joomla maintenance evidence",
     "featured": true,
-    "summary": "Official Joomla container image work covering repeatable builds, image variants, multi-architecture publication, and upstream delivery constraints.",
-    "value": "This work demonstrates framework knowledge at the delivery boundary: the application, runtime, operating image, release process, and official-images requirements must agree.",
+    "summary": "The official Joomla Docker image project generates release and development images from Joomla and PHP configuration and prepares the manifests used by Docker Official Images.",
+    "value": "Maintainers can update a Joomla release, verify the downloads and test the same configurations that Docker’s publication infrastructure will build. Developers can select a matching image with debugging tools already installed.",
     "role": "Official Joomla Docker maintainer and senior contributor",
-    "stack": ["Docker", "OCI images", "Bash", "GitHub Actions", "Multi-architecture"],
+    "stack": ["Docker", "OCI images", "Bash", "jq", "PHP", "GitHub Actions", "Multi-architecture"],
     "architecture": [
-      "Image variants express supported runtime and web-server combinations.",
-      "Build definitions track Joomla releases and upstream base images.",
-      "Official-images integration adds review and publication constraints beyond a private image build."
+      "JSON profiles describe Joomla releases, PHP versions and server variants. A Bash generator resolves download URLs and checksums before creating Dockerfiles.",
+      "Apache and PHP-FPM images share installation logic. The entrypoint supports extension installation and post-install Joomla CLI commands.",
+      "Development variants extend the matching Joomla image with Composer, Xdebug and frontend tools.",
+      "A release script generates the Joomla manifest submitted to Docker Official Images for review and publication."
     ],
     "interfaces": [
-      "Dockerfiles and image metadata",
-      "Official Images publication process",
-      "Automated build and validation workflows"
+      "Joomla and PHP configuration files, Dockerfiles and Compose examples",
+      "Container environment settings, runtime entrypoint and Joomla CLI",
+      "Generation, build and runtime test workflows",
+      "Docker Official Images manifest and Docker Hub tags"
     ],
     "decisions": [
-      "Keep images reproducible and understandable from source.",
-      "Support architecture and runtime variants without hiding their differences.",
-      "Coordinate application releases with upstream container publication requirements."
+      "Keep source settings, resolved checksums and generated build contexts together for review.",
+      "Use the same Joomla release, PHP version and runtime in each development image as in its parent.",
+      "Publish through the upstream review process so the accepted manifest identifies the actual tags and architectures."
     ],
     "quality": [
-      "Public source and change review",
-      "Multi-architecture builds",
-      "Official image publication process"
+      "Generator checks cover shell scripts and consistency of the generated files.",
+      "Runtime tests build and start candidate images separately from the generator checks.",
+      "The release guide covers prerelease promotion, manifest submission and confirmation on Docker Hub."
     ],
     "evidenceLinks": [
       {
@@ -350,25 +886,333 @@
       {
         "label": "Official image",
         "url": "https://hub.docker.com/_/joomla"
+      },
+      {
+        "label": "Release manifest generation",
+        "url": "https://github.com/joomla-docker/docker-joomla/commit/131f6d09363edc8506d35600b911ed7ba45d34e3"
+      },
+      {
+        "label": "Entrypoint and CLI support",
+        "url": "https://github.com/joomla-docker/docker-joomla/commit/36c874ac6c43a5d575c1573b96169928e4ac5548"
+      },
+      {
+        "label": "Development image design",
+        "url": "https://github.com/joomla-docker/docker-joomla/blob/master/docs/development.md"
+      },
+      {
+        "label": "Build and runtime checks",
+        "url": "https://github.com/joomla-docker/docker-joomla/blob/master/docs/testing.md"
       }
     ],
     "flagship": true,
-    "rank": 7,
-    "keyEvidence": "185 attributable commits and 154,396 recorded changed lines in the dated audit; public activity current through July 2026.",
-    "evidenceLimits": "The verified maintainer and contributor role is stated accurately; sole ownership is not claimed.",
-    "reviewedTo": "2026-07-29"
+    "rank": 12,
+    "keyEvidence": "The July 2026 audit attributed 185 commits and 154,396 changed lines to Llewellyn. His subsequent work includes the configuration model, release manifest generator, entrypoint and development image builds.",
+    "evidenceLimits": "The figures describe the July audit of individual contributions. Joomla maintainers and Docker Official Images share responsibility for upstream review and publication.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "id": "octosolar",
+    "slug": "octosolar-victron-energy-and-weather",
+    "name": "OctoSolar",
+    "eyebrow": "Python · solar energy · device integration",
+    "status": "Released v0.1.0",
+    "featured": true,
+    "summary": "OctoSolar combines readings from a Victron energy system and an Ecowitt weather station so operators can test Python rules against recorded conditions before authorising live changes.",
+    "value": "When a battery discharges during grid export, an operator can replay the period alongside sunlight, site load and battery state. The report shows what each proposed rule would have requested at the time and flags conflicts before the operator considers live control.",
+    "role": "Designer and developer of the telemetry integrations, replay engine and Victron control path",
+    "stack": [
+      "Python",
+      "Victron ESS",
+      "Ecowitt",
+      "MQTT",
+      "WebSocket",
+      "Cerbo GX",
+      "JSON Lines",
+      "TOML",
+      "systemd",
+      "seccomp"
+    ],
+    "architecture": [
+      "OctoViCon subscribes to Victron Venus OS telemetry over MQTT and a secure WebSocket. OctoECon polls a local Ecowitt GW3000 for weather observations and sensor availability.",
+      "OctoSolar pairs the monitors’ timestamped JSON snapshots and records observations and outages in daily JSON Lines files. Replay uses the original timestamps.",
+      "One planner handles replay, dry runs and live evaluation. It checks the age and validity of both inputs before running Python rules in separate processes with resource limits.",
+      "Each rule proposes changes and records its reasoning. The planner combines matching requests, reports conflicts and checks site limits for each property.",
+      "The controller checks the Cerbo GX identity and native ESS state before sending an approved change. It reads back the result and keeps a local audit of requests and confirmations."
+    ],
+    "interfaces": [
+      "OctoViCon and OctoECon",
+      "Recorded observations",
+      "Python rules and planner",
+      "Victron Cerbo GX"
+    ],
+    "decisions": [
+      "Start in dry mode so users can record normal operation and test a rule without connecting the controller to the gateway.",
+      "Separate approval of a rule from permission to change the device. An edited rule needs approval again. Live operation requires configured limits and an explicit command.",
+      "Leave fast regulation to the native Victron energy storage system. Limit requests to supported settings such as a temporary grid target, battery reserve and surplus export controls."
+    ],
+    "quality": [
+      "The offline example and replay tests exercise rules against recorded sunlight, load and battery readings.",
+      "Tests use a simulated local gateway to exercise MQTT communication, request validation and handling of failed changes.",
+      "Ubuntu 24.04 and 26.04 workflows test package installation, the systemd user service, replay and removal.",
+      "A local export can remove device identifiers and network addresses from recordings before review."
+    ],
+    "evidenceLinks": [
+      {
+        "label": "Source repository",
+        "url": "https://github.com/octoleo/octosolar"
+      },
+      {
+        "label": "Version 0.1.0",
+        "url": "https://github.com/octoleo/octosolar/releases/tag/v0.1.0"
+      },
+      {
+        "label": "Victron telemetry",
+        "url": "https://github.com/octoleo/octovicon"
+      },
+      {
+        "label": "Ecowitt observations",
+        "url": "https://github.com/octoleo/octoecon"
+      },
+      {
+        "label": "Offline walkthrough",
+        "url": "https://github.com/octoleo/octosolar/blob/main/docs/example.md"
+      },
+      {
+        "label": "Live controls and recovery",
+        "url": "https://github.com/octoleo/octosolar/blob/main/docs/live.md"
+      },
+      {
+        "label": "Simulated gateway tests",
+        "url": "https://github.com/octoleo/octosolar/blob/main/tests/test_gx_integration.py"
+      }
+    ],
+    "flagship": true,
+    "rank": 13,
+    "keyEvidence": "The public implementation connects two local monitors to a common rule planner, a recording and replay tool, and a controller that checks proposed changes against site limits and reads back gateway values.",
+    "evidenceLimits": "Replay reproduces proposed decisions using recorded inputs. Physical response, export compliance and savings depend on the installation. Interrupted writes can leave an override active and require inspection on the gateway.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "id": "kumwe-engine",
+    "slug": "kumwe-engine",
+    "name": "Kumwe Engine",
+    "eyebrow": "Native computation · C and PHP integration",
+    "status": "C++20 library · C ABI 1 · PHP 8.5 binding",
+    "featured": false,
+    "summary": "A native calculation and validation library that gives business applications consistent decimal arithmetic, formula evaluation, document checks and report generation.",
+    "value": "When an application calculates an invoice and later rolls the same values into a report, rounding and ordering matter. Kumwe Engine makes these rules explicit and supplies common test cases for both native code and its PHP consumers.",
+    "role": "Native engine architect and C++ developer",
+    "stack": ["C++20", "C ABI", "CMake", "CTest", "PCRE2", "Linux", "macOS", "PHP 8.5", "PIE"],
+    "architecture": [
+      "Five modules cover exact decimals, compiled formulas, document preparation and validation, report generation and canonical encoding.",
+      "Decimal values retain their scale. The engine supports six rounding modes and checks precision before it accepts a value.",
+      "The formula compiler produces immutable plans. A caller can reuse a plan for many inputs, with limits on work and output size for each batch.",
+      "The C interface defines who owns each buffer, how callers release it and how errors cross the language boundary. C++ implementation details stay inside the library.",
+      "The PHP extension embeds one exact Engine release. Each runtime owns its plans for the duration of a request, and the Computation package checks compatibility before sending typed inputs."
+    ],
+    "interfaces": [
+      "C header, static library and exported CMake target",
+      "Compile, execute and release operations through the versioned C ABI",
+      "PHP 8.5 runtime installed through PIE, with Composer adapters for Kumwe App",
+      "Standalone C consumer and command-line conformance runner"
+    ],
+    "decisions": [
+      "Keep calculation rules in the native library so C and PHP callers can rely on the same rounding, validation and reporting behaviour.",
+      "Give the caller explicit control over plan lifetimes and release remaining PHP plans at the end of the request.",
+      "Freeze the public C signatures and verify them with a separately compiled consumer that retains an earlier header.",
+      "Match each PHP extension release to the exact source archive it embeds, so a deployment can identify the native code it runs."
+    ],
+    "quality": [
+      "CTest maps all twelve exported functions to behaviour and boundary tests. A C consumer also checks linking and ownership.",
+      "The decimal suite exercises six rounding modes and 108 reference cases. Additional suites check cancellation, concurrency and reuse after rejected inputs.",
+      "Linux and macOS builds exercise GCC, Clang and AppleClang. The native workflow includes sanitizers and corpus-based fuzz tests.",
+      "The extension tests both thread-safe and non-thread-safe PHP 8.5 builds on Linux x86_64, including installation from a local archive."
+    ],
+    "evidenceLinks": [
+      {
+        "label": "Engine source and build instructions",
+        "url": "https://github.com/kumwe/engine"
+      },
+      {
+        "label": "Native architecture and ownership",
+        "url": "https://github.com/kumwe/engine/blob/main/docs/architecture.md"
+      },
+      {
+        "label": "C interface and buffer lifetimes",
+        "url": "https://github.com/kumwe/engine/blob/main/docs/abi.md"
+      },
+      {
+        "label": "Test coverage and conformance",
+        "url": "https://github.com/kumwe/engine/blob/main/docs/testing.md"
+      },
+      {
+        "label": "PHP binding and version matching",
+        "url": "https://github.com/kumwe/kumwe-engine"
+      },
+      {
+        "label": "PHP computation adapters",
+        "url": "https://github.com/kumwe/computation"
+      }
+    ],
+    "flagship": true,
+    "rank": 14,
+    "keyEvidence": "The Engine 1.0.4 source is embedded in the matching kumwe/kumwe-engine PHP extension. The RC4 application manifest pins that extension and the kumwe/computation 0.3.4 package, tracing a calculation from PHP to the native library.",
+    "evidenceLimits": "The standalone library targets 64-bit Linux and macOS. The PHP binding has a narrower target of PHP 8.5 on Linux x86_64. Application performance depends on the workload and host.",
+    "reviewedTo": "2026-12-21"
+  },
+  {
+    "featured": false,
+    "flagship": true,
+    "rank": 15,
+    "reviewedTo": "2026-12-21",
+    "id": "ductor",
+    "slug": "ductor",
+    "name": "Ductor",
+    "eyebrow": "Agent infrastructure · Ansible · Incus",
+    "status": "Deployment candidate · v2.0.0-rc.1",
+    "summary": "Ductor lets an operator plan, deploy and inspect the services behind an AI team across multiple Linux hosts. The services continue running when the operator closes Ductor.",
+    "value": "An operator can inspect an existing installation from a new controller without restarting a conversation or interrupting a worker. The deployment plan shows which machines and services a change will affect.",
+    "role": "Deployment architect and implementer",
+    "stack": [
+      "Python",
+      "Bash",
+      "Ansible",
+      "OpenSSH",
+      "Incus",
+      "Crabbox",
+      "OpenClaw",
+      "OpenBao",
+      "JoomEngine"
+    ],
+    "architecture": [
+      "A Python controller validates the deployment configuration and renders a local plan. Ansible checks hosts and applies approved changes over SSH.",
+      "OpenClaw manages conversations and delegation. A dedicated gateway VM keeps its persistent state separate from worker projects.",
+      "Crabbox creates workers from approved Incus images. Project quotas and network rules limit the resources and services each pool can reach.",
+      "OpenBao Agent renews scoped credentials. A dedicated JoomEngine service can expose Joomla and JCB tools to enrolled clients while MariaDB stays on a private network."
+    ],
+    "interfaces": [
+      "Operator CLI and JSON configuration",
+      "Ansible over verified SSH",
+      "Incus service VMs and worker pools",
+      "OpenBao and native Joomla identities"
+    ],
+    "decisions": [
+      "Separate planning, host inspection and deployment so an operator can review a change before applying it.",
+      "Keep the gateway stopped until the selected accounts and required credentials are ready.",
+      "Let each service manage its own sessions and recovery so that controller maintenance leaves runtime work intact."
+    ],
+    "quality": [
+      "Configuration checks for missing references, resource budgets and conflicting ports",
+      "Host identity checks before deployment",
+      "Integration tests for native Joomla access and a controlled JCB compilation",
+      "Production checklist for reconnection, backup recovery, provider access and worker isolation"
+    ],
+    "keyEvidence": "Ductor v2 brings together host preparation, deployment, service inspection and backup in one operator workflow. Its JoomEngine integration provisions persistent Joomla services and enrols native clients.",
+    "evidenceLimits": "Version 2.0.0-rc.1 is a deployment candidate. Production acceptance depends on tests with the intended hosts, accounts, worker pools and recovery process.",
+    "evidenceLinks": [
+      {
+        "label": "Ductor source",
+        "url": "https://github.com/vast-development-method/ductor"
+      },
+      {
+        "label": "Architecture and responsibilities",
+        "url": "https://github.com/vast-development-method/ductor/blob/main/docs/architecture.md"
+      },
+      {
+        "label": "JoomEngine service deployment",
+        "url": "https://github.com/vast-development-method/ductor/blob/main/docs/joomengine.md"
+      },
+      {
+        "label": "Production qualification",
+        "url": "https://github.com/vast-development-method/ductor/blob/main/docs/production-qualification.md"
+      }
+    ]
+  },
+  {
+    "featured": false,
+    "flagship": true,
+    "rank": 16,
+    "reviewedTo": "2026-12-21",
+    "id": "erp-architecture",
+    "slug": "erp-architecture",
+    "name": "ERP architecture and business rules",
+    "eyebrow": "Enterprise systems · accounting · farm operations",
+    "status": "Public specifications and design research",
+    "summary": "VDM’s Odoo, ERPNext and Dolibarr studies trace how a business transaction changes stock, accounts and the obligations of each party. A Southern African farm ERP roadmap applies that research to a new JCB design.",
+    "value": "A partial shipment can change stock immediately while the invoice and payment arrive later. The specifications identify which records should change at each step and give engineers worked examples to test the balances.",
+    "role": "Contributor to the Odoo and ERPNext specifications and author of the farm ERP design. The Dolibarr specification is VDM team work.",
+    "stack": [
+      "Relational modelling",
+      "State machines",
+      "Markdown",
+      "JSON",
+      "Mermaid",
+      "Joomla Component Builder",
+      "JoomEngine Playground"
+    ],
+    "architecture": [
+      "The Odoo study follows a sale from confirmation through reservation, dispatch, stock valuation and settlement. It records the permissions and state changes at each step.",
+      "The ERPNext walkthrough uses two material lots, a manufacturing step, a partial payment and a return to reconcile quantities and money across departments.",
+      "The Dolibarr team study follows one purchase and two shipments through to collection. It explains how company settings affect stock posting and accounting.",
+      "The farm design assigns shared records, the ledger, livestock, crops, production, hospitality and farm work to seven cooperating Joomla components for Namibia, South Africa and Botswana."
+    ],
+    "interfaces": [
+      "Business events and permissions",
+      "Document and stock movements",
+      "Journal entries and settlements",
+      "Reconciliation and acceptance cases"
+    ],
+    "decisions": [
+      "Identify which record owns each quantity, amount and status before designing a handoff between modules.",
+      "Write down the currency, posting settings and rounding rules used in each worked example so an engineer can reproduce the result.",
+      "Require a demonstration of a transaction across JCB components before committing the farm design to a wider rollout."
+    ],
+    "quality": [
+      "Odoo coverage report separating structural inventory, installed schema, written decisions and arithmetic checks",
+      "ERPNext receipt-to-cash example with a return after partial payment",
+      "Dolibarr reconciliation of stock, invoices, tax and payments",
+      "Farm ERP acceptance cases for posting, migration and recovery"
+    ],
+    "keyEvidence": "The three enterprise studies provide public examples of transaction modelling. The farm roadmap translates that research into proposed component responsibilities, data contracts and staged acceptance tests.",
+    "evidenceLimits": "Coverage varies by business area. The studies establish design requirements and worked examples. Full behavioural equivalence remains unverified, and the farm ERP is at the research and design stage.",
+    "evidenceLinks": [
+      {
+        "label": "Odoo specification",
+        "url": "https://github.com/vast-development-method/odoo-doc"
+      },
+      {
+        "label": "Odoo coverage and evidence",
+        "url": "https://github.com/vast-development-method/odoo-doc/blob/main/docs/reimplementation/coverage-and-evidence.md"
+      },
+      {
+        "label": "ERPNext receipt-to-cash example",
+        "url": "https://github.com/vast-development-method/erpnext-doc/blob/main/docs/transactions/receipt-to-cash.md"
+      },
+      {
+        "label": "Dolibarr trading cycle · VDM team",
+        "url": "https://github.com/vast-development-method/dolibarr-doc/blob/main/docs/trade/worked-cycle.md"
+      },
+      {
+        "label": "Southern African farm ERP design",
+        "url": "https://github.com/vast-development-method/farm-erp-doc"
+      },
+      {
+        "label": "Farm ERP delivery roadmap",
+        "url": "https://github.com/vast-development-method/farm-erp-doc/blob/main/docs/farm-erp/DELIVERY_ROADMAP.md"
+      }
+    ]
   },
   {
     "id": "robot",
     "slug": "getbible-robot-mini-app",
     "name": "GetBible Robot and Mini App",
     "eyebrow": "Python · Telegram Mini App · public-service operations",
-    "status": "Robot 2.1.0 · active public service engineering",
+    "status": "Telegram bot and Mini App · 2.1.0",
     "featured": false,
     "flagship": true,
-    "rank": 8,
-    "summary": "A hardened Telegram Scripture service and authenticated Mini App with bounded browsing and posting, a responsive full-screen Bible reader, persistent translation preferences and polling or webhook delivery.",
-    "value": "Robot combines hostile-input boundaries, asynchronous service engineering, accessible browser UX and operator-ready deployment in a public-facing Scripture product.",
+    "rank": 17,
+    "summary": "A Telegram bot and authenticated Mini App for reading, searching and posting Scripture, with personal bookmarks, shared topics and a review process for reader contributions.",
+    "value": "A reader can search inside Telegram, collect verses and share a passage in a chat. Contributors can suggest topics for review and receive a notification when accepted changes appear in the public catalogue.",
     "role": "Project architect, principal implementer and maintainer",
     "stack": [
       "Python",
@@ -378,22 +1222,26 @@
       "Telegram Mini Apps",
       "Docker Compose",
       "systemd",
-      "Caddy"
+      "Caddy",
+      "IndexedDB",
+      "GitHub API"
     ],
     "architecture": [
-      "Bot delivery, Mini App presentation and Scripture-service integration are separated behind explicit adapters.",
+      "The Mini App fetches public Scripture, grouped references and full-text search results directly from GetBible. Robot verifies the text again before posting it to Telegram.",
       "Telegram launch data is authenticated before user and session state are trusted.",
       "Bounded selection, search, posting and navigation flows constrain public input and payload growth.",
-      "Polling and webhook delivery share the same application core, with host-native and container deployment paths."
+      "Polling and webhook delivery share the same application core, with host-native and container deployment paths.",
+      "A moderation queue batches approved topics and verses into one Git commit and tracks them until the public catalogue reflects the changes."
     ],
     "interfaces": [
       "Telegram Bot API and authenticated Mini App bridge",
-      "GetBible Librarian and Scripture service contracts",
+      "GetBible Bible, Query and Search v2 endpoints and the Bookmarks v1 catalogue",
       "Responsive browser interface with persistent translation state",
-      "Compose, systemd, Caddy, health and observability surfaces"
+      "Compose, systemd, Caddy, health and observability surfaces",
+      "Telegram device and cloud storage for personal bookmarks and the last reading position"
     ],
     "decisions": [
-      "Treat bot-only and user-only transient messages as lifecycle-managed UI rather than durable chat content.",
+      "Keep temporary selections and button prompts short-lived. Preserve reading history on the device and synchronise compact bookmarks when Telegram supports it.",
       "Make reader navigation responsive, fullscreen-capable, reduced-motion aware and independently testable.",
       "Publish reviewed multi-architecture images while retaining a host-native operating path."
     ],
@@ -401,11 +1249,12 @@
       "Browser regression coverage for reader and translation flows",
       "Authentication and hostile-input boundaries",
       "Linux AMD64 and ARM64 image publication",
-      "Pinned Compose releases, health checks and operational documentation"
+      "Pinned Compose releases, health checks and operational documentation",
+      "Publication checks for approved contributions and recovery when the catalogue update is delayed"
     ],
-    "keyEvidence": "Current source through 29 July 2026 includes Robot 2.1.0 images, compact and full-screen reader navigation, translation synchronisation, accessibility-aware naming and browser regression coverage.",
-    "evidenceLimits": "An obsolete historical commit figure is retired; current claims are qualitative, dated and source-linked.",
-    "reviewedTo": "2026-07-29",
+    "keyEvidence": "The July review covered compact and full-screen navigation, translation preferences, accessibility and multi-architecture images. The December 2.1.0 release documents scrolling search results, personal bookmarks and moderated publication.",
+    "evidenceLimits": "Bookmark and reading-position synchronisation depends on Telegram client support. The release records document features and packaging only.",
+    "reviewedTo": "2026-12-21",
     "evidenceLinks": [
       {
         "label": "Source repository",
@@ -414,6 +1263,14 @@
       {
         "label": "Published container images",
         "url": "https://github.com/getbible/robot/pkgs/container/robot"
+      },
+      {
+        "label": "Robot 2.1.0 release",
+        "url": "https://github.com/getbible/robot/releases/tag/v2.1.0"
+      },
+      {
+        "label": "Contribution workflow",
+        "url": "https://github.com/getbible/robot/blob/master/docs/OPERATIONS.md"
       }
     ]
   },
@@ -422,16 +1279,16 @@
     "slug": "getbible-sword-php-extension",
     "name": "GetBible Sword PHP Extension",
     "eyebrow": "C · C++ · PHP extension · native ABI",
-    "status": "Reproducible native-integration engineering",
+    "status": "Native PHP binding · getBibleSword 0.4.0",
     "featured": false,
     "flagship": true,
-    "rank": 9,
-    "summary": "A native PHP extension exposing the released getBibleSword C ABI through streamed PHP APIs without subprocess startup or an ambient SWORD shared-library dependency.",
-    "value": "The extension turns a native C/C++ engine into a deterministic, packageable PHP boundary while preserving ABI separation, failure visibility and reproducible evidence.",
+    "rank": 18,
+    "summary": "A Zend extension that streams SWORD data directly into PHP through the getBibleSword C ABI. It uses pinned native dependencies and runs in the PHP process.",
+    "value": "PHP applications can consume the same module data as the command-line extractor. The native binding avoids starting a subprocess for each request or relying on a system-wide SWORD library.",
     "role": "Principal architect, native-integration engineer and maintainer",
     "stack": ["C", "C++", "PHP extension APIs", "Zend", "Autotools", "CMake", "PIE", "PHPT"],
     "architecture": [
-      "Zend extension code binds to the stable getBibleSword C ABI rather than the C++ implementation ABI.",
+      "The Zend extension binds to the stable C ABI and uses the same getBibleSword 0.4.0 engine as the reference CLI.",
       "Streamed PHP APIs preserve line-oriented NDJSON behaviour without subprocess overhead.",
       "Native dependencies are pinned and built through reproducible packaging paths.",
       "Extension packaging, installation and runtime validation are treated as one release boundary."
@@ -448,22 +1305,26 @@
       "Use PHPT and golden evidence to validate behaviour at the actual PHP boundary."
     ],
     "quality": [
-      "41-commit reviewed history",
+      "Module output comparisons between PHP and the native CLI",
       "PHPT extension tests and deterministic golden evidence",
       "Pinned native dependencies and reproducible builds",
       "Explicit ABI and package-release boundaries"
     ],
-    "keyEvidence": "41 commits in the exact reviewed history, including C/Zend integration, PIE packaging, PHPT tests, pinned native dependencies and reproducible golden evidence.",
-    "evidenceLimits": "The extension exposes the released ABI and does not claim unimplemented network or module-management operations.",
-    "reviewedTo": "2026-07-29",
+    "keyEvidence": "The July review covered 41 commits for the Zend binding, PIE packaging and PHPT fixtures. The October update pins getBibleSword 0.4.0 and compares the PHP output with the native CLI.",
+    "evidenceLimits": "Version 0.4.0 identifies the underlying C++ engine. The PHP extension has its own release numbering and exposes operations supported by the C ABI.",
+    "reviewedTo": "2026-12-21",
     "evidenceLinks": [
       {
         "label": "Source repository",
         "url": "https://github.com/getbible/sword"
       },
       {
-        "label": "Reviewed commit",
+        "label": "July source review",
         "url": "https://github.com/getbible/sword/commit/4d078c4be04e146ed95e38b9a450379571f231d7"
+      },
+      {
+        "label": "Engine upgrade and parity tests",
+        "url": "https://github.com/getbible/sword/commit/c4f99c531506644d1b06a8190694d77f5116f237"
       }
     ]
   },
@@ -472,12 +1333,12 @@
     "slug": "getbible-scripture-application-layer",
     "name": "GetBible Scripture Application Layer",
     "eyebrow": "Modern PHP · immutable domain objects · concurrency controls",
-    "status": "Current application-layer engineering",
+    "status": "PHP application layer · 1.0.0",
     "featured": false,
     "flagship": true,
-    "rank": 10,
+    "rank": 19,
     "summary": "An object-oriented PHP application layer over the native extension that validates the NDJSON contract and exposes immutable, lazy Bible-domain objects with controlled refresh and integration paths.",
-    "value": "Scripture converts a native streaming interface into maintainable application semantics: validated contracts, immutable models, dependency injection, bounded locks, snapshots and scheduled refresh.",
+    "value": "A PHP application can open one chapter at a time. The package checks the incoming stream, builds immutable snapshots and shares refresh logic across console commands and Joomla scheduled tasks.",
     "role": "Principal application-layer architect and maintainer",
     "stack": [
       "PHP",
@@ -506,70 +1367,97 @@
       "Make refresh and publication concurrency visible through bounded locks and snapshots."
     ],
     "quality": [
-      "23-commit exact reviewed history",
+      "PHPStan checks for test fixture failures",
       "Contract and snapshot validation",
       "Bounded-lock and refresh-state controls",
       "Reusable CLI and Joomla integration paths"
     ],
-    "keyEvidence": "23 commits in the exact reviewed history; source includes snapshots, bounded locks, refresh state, dependency injection, console commands and Joomla scheduled-task integration.",
-    "evidenceLimits": "The application depends on the native extension and installed SWORD modules; provisioning remains capability-gated.",
-    "reviewedTo": "2026-07-29",
+    "keyEvidence": "The July audit covered 23 commits, including snapshots, bounded locks, refresh state and Joomla integration. October maintenance made failed test fixture writes explicit for static analysis.",
+    "evidenceLimits": "Reading requires the native PHP extension and locally installed Bible modules. Provisioning is available when the underlying engine supports it.",
+    "reviewedTo": "2026-12-21",
     "evidenceLinks": [
       {
         "label": "Source repository",
         "url": "https://github.com/getbible/scripture"
       },
       {
-        "label": "Reviewed commit",
+        "label": "July source review",
         "url": "https://github.com/getbible/scripture/commit/a7e10809e2fceebdcc50fb68b6fc11b5212e92bf"
+      },
+      {
+        "label": "Scripture 1.0.0",
+        "url": "https://github.com/getbible/scripture/releases/tag/v1.0.0"
+      },
+      {
+        "label": "Fixture checks",
+        "url": "https://github.com/getbible/scripture/commit/c6a9e31d00400f6d1c91268a2ac863a19aeeb66e"
       }
     ]
   },
   {
+    "featured": false,
+    "flagship": true,
+    "rank": 20,
+    "reviewedTo": "2026-12-21",
     "id": "opencode-platform",
     "slug": "opencode-platform",
     "name": "OpenCode Platform",
     "eyebrow": "Incus · reproducible engineering environments",
     "status": "Active public engineering",
-    "featured": false,
-    "summary": "A source-controlled family of Ubuntu 24.04 Incus VM images for PHP, Python, C++, TypeScript, and combined engineering work.",
-    "value": "The platform makes language environments, agent tooling, and operational boundaries reproducible while keeping credentials and network access outside the image source.",
+    "summary": "Six Ubuntu 24.04 images give OpenCode workers a reproducible development environment, access to native Joomla and JCB tools, and a way to pass reviewed work to the next engineer.",
+    "value": "A development session can end without losing the instructions that governed the work or the files chosen for review. The same image can serve an individual developer or a pool managed through Ductor.",
     "role": "Platform architect, principal implementer and maintainer",
-    "stack": ["Incus", "Ubuntu 24.04", "Bash", "PHP", "Python", "C++", "TypeScript"],
+    "stack": [
+      "Incus",
+      "Ubuntu 24.04",
+      "Bash",
+      "Python",
+      "PHP",
+      "C++",
+      "TypeScript",
+      "OpenCode",
+      "MCP",
+      "OpenBao"
+    ],
     "architecture": [
-      "Layered base, language-specific, and full images keep shared concerns centralized.",
-      "Source control is the definition of the environment rather than a manually configured machine.",
-      "Joomla MCP integration is available in relevant images without embedding deployment secrets.",
-      "Credential and network boundaries are documented as external operational concerns."
+      "A single manifest defines the base image, PHP, Python, C++ and TypeScript variants, and a combined image. Build limits reserve resources for the host.",
+      "Every variant can connect over Streamable HTTP to the persistent Joomla service. Joomla enforces permissions and manages JCB plans, confirmations, background jobs and generated files.",
+      "OpenCode manages standalone sessions. Ductor configures worker pools and Crabbox manages the lifetime of workers in those pools.",
+      "Each session receives selected instructions from a reviewed Git commit. The export command records hashes for the files an engineer chooses to hand over."
     ],
     "interfaces": [
-      "Incus image build definitions",
-      "Language-specific development environments",
-      "OpenCode and MCP tool integration",
-      "Host-provided credentials and network access"
+      "Incus image packages",
+      "OpenCode session CLI",
+      "Native Joomla and JCB MCP",
+      "Git instructions and review exports"
     ],
     "decisions": [
-      "Prefer full virtual-machine isolation where development tasks need system-level tools.",
-      "Keep secrets out of images and source-controlled configuration.",
-      "Use a compositional image family instead of duplicating every toolchain."
+      "Keep service credentials outside reusable images and retrieve them at runtime.",
+      "Verify each built package before supplying its image identity to Ductor.",
+      "Store instructions and review exports independently of the worker so they survive session expiry."
     ],
     "quality": [
-      "Reproducible source definitions",
-      "Explicit image composition",
-      "Credential boundary documentation",
-      "Multi-language environment coverage"
+      "Image build limits and diagnostics for interrupted builds",
+      "Package verification, software inventories and round-trip tests",
+      "TLS tests for paginated discovery, permission failures and session recovery",
+      "Checks on instruction revisions, export paths and potential credentials in exported files"
     ],
+    "keyEvidence": "The July implementation included a TypeScript MCP server in the PHP and full images. The October integration extended native remote Joomla and JCB access to all six variants and added Ductor support.",
+    "evidenceLimits": "Each installation still needs checks on its Incus hosts, private routes and service continuity with the controller offline.",
     "evidenceLinks": [
       {
-        "label": "Source repository",
+        "label": "OpenCode Platform source",
         "url": "https://github.com/vast-development-method/opencode-platform"
+      },
+      {
+        "label": "Joomla and Ductor integration",
+        "url": "https://github.com/vast-development-method/opencode-platform/blob/master/docs/integration-contract.md"
+      },
+      {
+        "label": "Company instructions and review handoffs",
+        "url": "https://github.com/vast-development-method/opencode-platform/blob/master/docs/company-context.md"
       }
-    ],
-    "flagship": true,
-    "rank": 11,
-    "keyEvidence": "41 default-branch commits in the complete reviewed history; six Ubuntu 24.04 image variants with manifest-owned policy, build limits, provenance and MCP integration.",
-    "evidenceLimits": "Documented production gates are preserved; every environment is not implied to be production-certified.",
-    "reviewedTo": "2026-07-29"
+    ]
   },
   {
     "id": "colibri-setup",
@@ -579,7 +1467,7 @@
     "status": "Active source-reviewed infrastructure",
     "featured": false,
     "flagship": true,
-    "rank": 12,
+    "rank": 21,
     "summary": "An operator-focused toolkit for a persistent CPU/NVMe-backed Colibri service that keeps the GPU available, verifies and surgically repairs model weights, derives adaptive resource profiles and integrates with Open WebUI.",
     "value": "Colibri Setup demonstrates practical large-model operations under real resource constraints: exact revision control, checksum repair, RAM ceilings, CPU-only enforcement, multi-NVMe reads and recoverable service management.",
     "role": "Systems architect, principal implementer and maintainer",
@@ -633,16 +1521,25 @@
     "id": "getbible-v3",
     "slug": "getbible-v3-publication-pipeline",
     "name": "GetBible v3 publication pipeline",
-    "eyebrow": "Python · deterministic data engineering",
-    "status": "Active deterministic publication pipeline",
+    "eyebrow": "Native extraction · Python · static API publication",
+    "status": "API v3 · native SWORD extraction",
     "featured": false,
-    "summary": "A Python 3.12 build system that converts SWORD module output into a deterministic, validated, checksummed static API.",
-    "value": "The pipeline creates a controlled publication boundary between native source extraction and downstream consumers. It validates framing and contracts, produces deterministic artifacts, and refuses publication when integrity conditions fail.",
+    "summary": "A Python 3.12 pipeline converts native SWORD output into Scripture JSON with word annotations, chapter headings, footnotes, references and a checksum for each document.",
+    "value": "Readers can show study material alongside Scripture and retain the original passage text. Application developers can inspect the OpenAPI description and fetch only documents whose checksums have changed.",
     "role": "Principal pipeline architect and maintainer",
-    "stack": ["Python 3.12", "Bash", "NDJSON", "JSON", "Checksums", "GitHub Actions"],
+    "stack": [
+      "Python 3.12",
+      "Bash",
+      "NDJSON",
+      "JSON",
+      "Checksums",
+      "GitHub Actions",
+      "getBibleSword",
+      "OpenAPI"
+    ],
     "architecture": [
-      "Native SWORD extraction is consumed through a line-oriented NDJSON contract.",
-      "Transformation stages normalize content into versioned static API artifacts.",
+      "The production build invokes the native getBibleSword executable and checks its NDJSON records independently before conversion.",
+      "The Python transformation preserves token and span positions while mapping headings, introductions, references and footnotes into chapter data.",
       "Validation checks framing, schemas, identifiers, checksums, and publication expectations.",
       "Build output is deterministic so releases can be compared, reproduced, and audited."
     ],
@@ -650,30 +1547,40 @@
       "GetBibleSWORD NDJSON v1 output",
       "Static API v3 files and indexes",
       "Builder CLI and Bash orchestration",
-      "Release and validation workflows"
+      "Release and validation workflows",
+      "Generated OpenAPI specification for the published tree"
     ],
     "decisions": [
       "Use a streaming contract to keep the native and Python responsibilities independently testable.",
-      "Fail closed: malformed or incomplete inputs do not become public artifacts.",
+      "Stop publication when stream framing, record counts or the final checksum indicate incomplete input.",
       "Preserve stable identifiers and editorial semantics across transformation."
     ],
     "quality": [
       "Framing and schema validation",
       "Checksum generation and verification",
       "Deterministic output rules",
-      "Explicit publication gates"
+      "Explicit publication gates",
+      "Real-module integration tests and regression checks for multilingual text"
     ],
     "evidenceLinks": [
       {
         "label": "Source repository",
         "url": "https://github.com/getbible/v3_builder"
+      },
+      {
+        "label": "Chapter material and cross-references",
+        "url": "https://github.com/getbible/v3_builder/commit/5377f457c99e36546518cab1b1eb1cdace7f31aa"
+      },
+      {
+        "label": "Native extractor",
+        "url": "https://github.com/getbible/getbiblesword/releases/tag/v0.4.0"
       }
     ],
     "flagship": true,
-    "rank": 13,
-    "keyEvidence": "307 attributable commits and 23,507 recorded changed lines in the dated audit; current chapter-editorial schema and native-publication safeguards reviewed in July 2026.",
-    "evidenceLimits": "Generated corpus volume is separate from hand-authored source metrics.",
-    "reviewedTo": "2026-07-29"
+    "rank": 22,
+    "keyEvidence": "The 18 July 2026 audit recorded 307 attributable commits and 23,507 changed lines. The later native pipeline validates the extraction stream and adds chapter study data while preserving the verse format.",
+    "evidenceLimits": "The July figures describe the builder’s source history. The generated Scripture corpus is measured separately.",
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "cpp-public-lineage",
@@ -723,7 +1630,7 @@
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 23
   },
   {
     "id": "getbible-ecosystem",
@@ -732,32 +1639,46 @@
     "eyebrow": "Native engine · APIs · libraries · applications",
     "status": "Long-running public ecosystem",
     "featured": false,
-    "summary": "A complete public engineering estate spanning Shell and Python builders, static APIs, C/C++ native interfaces, PHP and Python libraries, MCP, Joomla, Telegram, web, desktop, and cross-platform clients.",
-    "value": "GetBible is not one repository or interface. It is a maintained chain from source-module extraction and integrity validation through versioned publication, language libraries, application APIs, CMS delivery, interactive services, and end-user clients. The public organization shows how those boundaries are designed to evolve independently without losing data integrity.",
-    "role": "Architect, author, and maintainer across the public GetBible organization; the user has identified every project in the organization as his work.",
-    "stack": ["C++", "C", "PHP", "Python", "Bash", "TypeScript", "JavaScript", "Dart"],
+    "summary": "GetBible connects native SWORD extraction, versioned Scripture and study APIs, language libraries and applications for Joomla, Telegram, browsers, desktop and mobile devices.",
+    "value": "A verse can travel from a source module to a search result, a reader’s notebook or a Telegram message. Each stage preserves the reference so different applications can use the same passage and retrieve related study material.",
+    "role": "Architect, author and maintainer across GetBible, working with the project team on releases and operations.",
+    "stack": [
+      "C++",
+      "C",
+      "PHP",
+      "Python",
+      "Bash",
+      "TypeScript",
+      "JavaScript",
+      "Dart",
+      "OpenAPI",
+      "MCP",
+      "Flutter"
+    ],
     "architecture": [
-      "Native SWORD extraction is isolated behind deterministic contracts and a stable C ABI.",
-      "Versioned builders transform validated inputs into static APIs and integrity manifests.",
-      "Language libraries and extensions provide Python, PHP, Shell, TypeScript/MCP, and application-specific boundaries.",
-      "Joomla, Telegram, web, desktop, and Flutter surfaces consume maintained service and publication contracts."
+      "A C++ engine reads CrossWire SWORD modules and supplies a stable C ABI and versioned NDJSON records to consumers.",
+      "The v2 and v3 builders publish Scripture, checksums and OpenAPI descriptions. Separate builders prepare commentaries, dictionaries and a multilingual topic catalogue.",
+      "The API manager deploys the published files, Query and Search services, and a read-only MCP server with study and developer profiles.",
+      "Python, PHP, Shell and JavaScript libraries connect the data to Joomla, Telegram and browser applications. The C++ desktop shell hosts the web reader and the Flutter client implements its behaviour natively."
     ],
     "interfaces": [
-      "CrossWire SWORD modules and native ABI",
-      "Versioned static JSON APIs and hashes",
-      "Python, PHP, Shell, MCP, and JavaScript integration layers",
-      "Joomla, Telegram, web, desktop, and Flutter applications"
+      "CrossWire modules, getBibleSword CLI, C ABI and streamed NDJSON",
+      "Scripture v2 and v3, dictionaries, commentaries and bookmarks",
+      "Python Librarian, native PHP extension, Scripture objects and Shell clients",
+      "MCP over Streamable HTTP and stdio, with access to nine API contracts",
+      "Joomla, Telegram, web, desktop and Flutter readers"
     ],
     "decisions": [
-      "Keep generated API repositories visible but do not use their data volume as a substitute for source engineering evidence.",
-      "Separate extraction, validation, transformation, publication, library, and application responsibilities.",
-      "Preserve historical systems and deprecation evidence while directing current consumers to maintained interfaces."
+      "Keep source, generated Scripture data and published packages separately traceable.",
+      "Separate extraction, validation, transformation and publication so a failed study module can be diagnosed independently.",
+      "Preserve historical APIs for existing integrations and document the current interfaces on getBible.net.",
+      "Keep the team’s CrossWire recovery copy off the normal publication path."
     ],
     "quality": [
-      "Direct evidence across 28 public organization repositories",
-      "Versioned releases, PyPI and native package paths",
-      "Checksum-aware and fail-closed publication systems",
-      "Public documentation, CI, deployment, and operational tooling"
+      "Checksums for published documents and tests for compatibility across API versions",
+      "OpenAPI references and Postman collections generated from the documented contracts",
+      "PyPI packages, native Linux releases and tested Ubuntu desktop upgrades",
+      "Private recovery catalogue maintained by the GetBible team"
     ],
     "evidenceLinks": [
       {
@@ -783,56 +1704,115 @@
       {
         "label": "PHP Scripture layer",
         "url": "https://github.com/getbible/scripture"
+      },
+      {
+        "label": "Study APIs",
+        "url": "https://github.com/getbible/v1_study_builder"
+      },
+      {
+        "label": "Topic catalogue",
+        "url": "https://github.com/getbible/v1_bookmark_builder"
+      },
+      {
+        "label": "Deployment manager",
+        "url": "https://github.com/getbible/api"
+      },
+      {
+        "label": "MCP study tools",
+        "url": "https://github.com/getbible/mcp/releases/tag/v2.2.0"
+      },
+      {
+        "label": "Web reader",
+        "url": "https://github.com/getbible/app.getbible.life"
+      },
+      {
+        "label": "Desktop packages",
+        "url": "https://github.com/getbible/desktop/releases/tag/v1.0.2"
+      },
+      {
+        "label": "Flutter reader",
+        "url": "https://github.com/getbible/app"
+      },
+      {
+        "label": "Documentation site",
+        "url": "https://github.com/getbible/website"
+      },
+      {
+        "label": "Team recovery tooling",
+        "url": "https://github.com/getbible/sword-modules"
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 24,
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "getbible-flutter",
     "slug": "getbible-flutter",
-    "name": "GetBible Flutter",
-    "eyebrow": "Dart · cross-platform native application",
-    "status": "In development",
+    "name": "GetBible App",
+    "eyebrow": "Dart · Flutter · offline reading and study",
+    "status": "1.0.0-alpha.9 · six development targets",
     "featured": false,
-    "summary": "A typed, local-data-first Flutter reader designed for Android, iOS, web, Windows, macOS, and Linux targets.",
-    "value": "The project extends the publication architecture into a private, cross-platform client with a typed domain model and local database boundary.",
-    "role": "Architect and developer.",
-    "stack": ["Dart", "Flutter", "Drift", "SQLite", "Cross-platform"],
+    "summary": "A Flutter reader for Android, iOS, web, Windows, macOS and Linux with offline Scripture, contextual study, personal and shared bookmarks, private notebooks and backups.",
+    "value": "Readers can prepare a translation for offline use, look up passages, keep notes privately and export a complete backup. Removing downloaded public resources leaves private reader data in place.",
+    "role": "Architect and developer of the cross-platform reader",
+    "stack": ["Dart", "Flutter", "Drift", "SQLite", "GetBible API v3"],
     "architecture": [
-      "Typed domain and data layers isolate application behavior from storage and presentation.",
-      "Drift and SQLite provide local persistence without requiring an account-based runtime service.",
-      "Platform targets share application logic while retaining target-specific packaging."
+      "Typed, immutable models separate network responses from reading and study controls.",
+      "Drift connects the application to a local SQLite database for private notes, settings and reading state.",
+      "The reader caches downloaded chapters and checks their source hashes when connected. A usable local copy remains available when the network is down.",
+      "Platform adapters share application logic across the six targets and support separate build and packaging steps."
     ],
     "interfaces": [
-      "Local Drift and SQLite storage",
-      "Generated GetBible data",
-      "Flutter platform adapters"
+      "Scripture, Query and Search v3",
+      "Dictionary entries, chapter commentaries and shared bookmarks",
+      "Local Drift and SQLite persistence, downloads and backup export",
+      "Flutter platform adapters and per-platform packages"
     ],
     "decisions": [
-      "Prefer local data and privacy-preserving operation.",
-      "Keep development status explicit rather than implying completed store distribution."
+      "Keep personal reader data on the device and manage public downloads independently.",
+      "Use the React reader as a reference for navigation, passage selection and study behaviour.",
+      "Tell the reader when a cached chapter is available and its current source hash cannot be checked."
     ],
-    "quality": ["Typed domain model", "Local data boundary", "Cross-platform project structure"],
+    "quality": [
+      "Native Linux reading, study and offline portability tests",
+      "Compiled browser startup and persistence checks",
+      "Versioned development packages and checksums for six platforms"
+    ],
     "evidenceLinks": [
       {
         "label": "Source repository",
-        "url": "https://github.com/getbible/flutter"
+        "url": "https://github.com/getbible/app"
+      },
+      {
+        "label": "Alpha.9 downloads",
+        "url": "https://github.com/getbible/app/releases/tag/v1.0.0-alpha.9"
+      },
+      {
+        "label": "Testing record",
+        "url": "https://github.com/getbible/app/blob/main/docs/TESTING.md"
+      },
+      {
+        "label": "Web reader behaviour",
+        "url": "https://github.com/getbible/app/blob/main/docs/WEB_FLUTTER_PARITY.md"
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 25,
+    "keyEvidence": "The 12 December alpha.9 release links each downloadable package to its verified Flutter CI build. The project previously used the repository name getbible/flutter.",
+    "evidenceLimits": "These are development packages. Device validation, language review and app store approvals remain separate milestones.",
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "getbiblesword",
     "slug": "getbiblesword-native-engine",
-    "name": "GetBibleSWORD",
+    "name": "getBibleSword",
     "eyebrow": "C++20 · native extraction boundary",
-    "status": "Engineering preview",
+    "status": "0.4.0 · engineering preview",
     "featured": false,
-    "summary": "A native C++20 extraction engine for CrossWire SWORD modules with a CLI, stable C ABI, deterministic NDJSON output, and cross-architecture releases.",
-    "value": "The engine isolates native library concerns behind explicit machine interfaces, allowing build pipelines and other consumers to use SWORD data without inheriting its implementation complexity.",
-    "role": "Architect and systems developer.",
+    "summary": "A C++20 extractor for CrossWire SWORD modules with a command-line interface, stable C ABI, deterministic NDJSON and strict checks for multilingual text.",
+    "value": "A builder can use SWORD’s interpretation of a passage and still recover its original bytes. Version 0.4.0 checks the UTF-8 text produced by native filters and reports corrupt output before publication.",
+    "role": "Native engine architect and systems developer",
     "stack": ["C++20", "C", "CMake", "CrossWire SWORD", "NDJSON", "Linux"],
     "architecture": [
       "A native core reads SWORD modules and emits a versioned NDJSON protocol.",
@@ -849,13 +1829,14 @@
     "decisions": [
       "Use C++ for direct SWORD integration and a C ABI for broad language interoperability.",
       "Keep output deterministic and line-oriented for validation, streaming, and failure isolation.",
-      "Treat the protocol as a contract rather than an incidental serialization detail."
+      "Version the software, native ABI and NDJSON schema separately so consumers can check compatibility."
     ],
     "quality": [
-      "Conformance validation",
+      "Driver conformance checks and independent validation of byte-for-byte recovery",
       "Deterministic serialization",
       "Explicit ABI versioning",
-      "Automated x86_64 and arm64 builds"
+      "Automated x86_64 and arm64 builds",
+      "Regression tests for Unicode text and module attributes"
     ],
     "evidenceLinks": [
       {
@@ -865,10 +1846,17 @@
       {
         "label": "Public releases",
         "url": "https://github.com/getbible/getbiblesword/releases"
+      },
+      {
+        "label": "Version 0.4.0",
+        "url": "https://github.com/getbible/getbiblesword/releases/tag/v0.4.0"
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 26,
+    "keyEvidence": "The 0.4.0 release adds strict decoding and tests for module attributes and source text. Linux builds are available for x86-64 and ARM64.",
+    "evidenceLimits": "The software remains an engineering preview. The C ABI and NDJSON contract each use their own version 1 identifiers.",
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "hymnbook-creator",
@@ -911,7 +1899,7 @@
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 27
   },
   {
     "id": "super-powers",
@@ -920,33 +1908,46 @@
     "eyebrow": "Reusable architecture · dependency registry",
     "status": "Maintained",
     "featured": false,
-    "summary": "A central registry of reusable, namespaced PHP classes, interfaces, traits, and abstractions referenced through stable identifiers and injected through JCB.",
-    "value": "The registry separates reusable architecture from individual generated systems and gives code units a stable identity across projects and build contexts.",
-    "role": "Architect and maintainer.",
+    "summary": "JCB Super Powers is a registry of reusable PHP classes, interfaces, traits and abstractions. Extensions refer to each unit with a stable identifier that the compiler resolves during generation.",
+    "value": "One correction to a shared class can reach each application that incorporates the updated Power on its next build. The user subform implementation shows how this works for related database records.",
+    "role": "Registry architect and maintainer",
     "stack": ["PHP", "Joomla", "Dependency injection", "Git", "JCB"],
     "architecture": [
-      "Reusable implementation units are stored independently from consuming extensions.",
-      "Stable identifiers allow generators to resolve and inject the required units.",
-      "Namespacing and explicit dependencies reduce accidental coupling."
+      "Each Power has a stable identifier, PHP source, settings and dependency references.",
+      "JCB resolves namespaces and linked units in the context of the consuming component.",
+      "The UsersSubform class loads the row identifiers linked to the current parent before applying submitted changes."
     ],
     "interfaces": [
-      "Stable Power identifiers",
-      "JCB compilation and injection",
-      "Namespaced PHP units"
+      "Power identifiers and versioned PHP sources",
+      "JCB compilation and dependency injection",
+      "Repository discovery through GitHub and CodeFloe mirrors"
     ],
     "decisions": [
-      "Make reuse explicit and source-controlled instead of copying code between extensions.",
-      "Use stable references so generated projects can evolve independently of registry layout."
+      "Keep each class and its dependencies under version control so generated projects can consume a reviewed implementation.",
+      "Reuse a submitted row identifier only when the stored relationship links it to the parent being edited."
     ],
-    "quality": ["Public source history", "Namespaced units", "Explicit dependency relationships"],
+    "quality": [
+      "Separate source and settings files allow focused review.",
+      "Explicit namespace and dependency references support reuse across generated extensions.",
+      "The October 2026 history records changes to parent checks, user registration and repository interfaces."
+    ],
     "evidenceLinks": [
       {
-        "label": "Source repository",
+        "label": "Super Powers registry",
         "url": "https://github.com/joomengine/super-powers"
+      },
+      {
+        "label": "Parent checks in UsersSubform",
+        "url": "https://github.com/joomengine/super-powers/commit/dd69c1e450c0d698dcf536305436df75ed5c6256"
+      },
+      {
+        "label": "Repository configuration index",
+        "url": "https://github.com/joomengine/repoindex"
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 28,
+    "reviewedTo": "2026-12-21"
   },
   {
     "id": "joomla-service",
@@ -990,7 +1991,7 @@
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 29
   },
   {
     "id": "professional-record",
@@ -1038,50 +2039,93 @@
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 30
   },
   {
     "id": "octoleo-automation",
     "slug": "octoleo-shell-automation-estate",
-    "name": "Octoleo Shell automation estate",
-    "eyebrow": "Shell · repository and infrastructure tooling",
-    "status": "Public authored tool family",
+    "name": "OctoLeo automation and Linux tools",
+    "eyebrow": "Bash · Linux · release engineering",
+    "status": "Public engineering suite",
     "featured": false,
-    "summary": "A family of authored Octo-prefixed Shell systems covering repository synchronization, Joomla packaging, reusable-code operations, infrastructure, archives, diagnostics, and delivery.",
-    "value": "The Octoleo repositories demonstrate repeated productization of operational knowledge. Instead of documenting fragile manual sequences, the projects encode them into reviewable command surfaces with configuration, dry-run behavior, automation paths, and focused responsibilities.",
-    "role": "Original author and maintainer of the Octo-prefixed projects, JoomEngine, and PlantUML-for-Gitea integration identified by the user.",
-    "stack": ["Bash", "Git", "GitHub Actions", "Docker", "AWK", "JavaScript"],
+    "summary": "OctoLeo tools build and check Joomla packages, publish releases, run infrastructure jobs and give Linux users desktop and terminal controls for their systems.",
+    "value": "A release maintainer can build an extension package, check its contents, publish the source and update the download checksum using tools that run locally and in CI. The same emphasis on repeatable tasks extends to cloud instances, mail diagnostics, laptop controls and transcription.",
+    "role": "Creator and maintainer of OctoLeo tools, contributor to team projects and adapter of the PlantUML integration for Gitea.",
+    "stack": [
+      "Bash",
+      "Python",
+      "PHP",
+      "C",
+      "GitHub Actions",
+      "Git",
+      "Docker",
+      "AWK",
+      "JavaScript",
+      "GTK 4",
+      "systemd",
+      "APT"
+    ],
     "architecture": [
-      "OctoSync models repository-to-repository movement through explicit source and target configuration.",
-      "Packaging and archive utilities keep release operations small, composable, and callable from larger workflows.",
-      "Infrastructure and diagnostic tools encode repeatable operator decisions without requiring an application runtime.",
-      "PlantUML-for-Gitea extends developer documentation through a focused browser integration."
+      "OctoPower resolves JCB classes into Composer packages. OctoJpack collects extension sources and builds the installer. JoomChecker inspects the files and returns a structured report without executing the package.",
+      "OctoZipo turns releases into versioned repositories. OctoShoom writes checksums to Joomla update XML, git-user prepares signing, OctoTagEater previews release tag cleanup and OctoSync moves selected paths between repositories.",
+      "OctoSail manages temporary Amazon Lightsail instances. OctoFlare automates Cloudflare services, Octodinator coordinates setup and cleanup across processes, and OctoLanding serves static fallback pages.",
+      "OctoMailTest retains mail diagnostics under aliases. OctoBench records performance with hardware context. OctoShield applies laptop security profiles and OctoWall maintains a GNOME wallpaper queue.",
+      "OctoSerat coordinates systemd user services. Team projects include Octork for dispatching GitHub workflows and OctoApate for running Ubuntu updates across SSH gateways.",
+      "OctoScribe compares long-form speech transcripts across providers and retains evidence of disagreements. The PlantUML integration renders diagrams directly on Gitea pages."
     ],
     "interfaces": [
-      "Shell commands and configuration files",
-      "Git repositories, branches, forks, and pull requests",
-      "Joomla packages and JCB reusable-code registries",
-      "Gitea pages and PlantUML servers"
+      "CLI and desktop controls",
+      "Git, Gitea and GitHub Actions",
+      "Joomla packages and JCB registries",
+      "Signed Ubuntu APT feed"
     ],
     "decisions": [
-      "Prefer composable utilities with explicit help and inspectable behavior.",
-      "Keep public mirrors connected to their primary VDM-hosted source where applicable.",
-      "Separate original Octoleo systems from unrelated third-party organization forks."
+      "Give each tool a specific task and use explicit configuration, reports and exit codes to connect it with other jobs.",
+      "Offer previews for operations such as tag removal, DNS changes and schedule edits so operators can inspect their effect.",
+      "Keep GitHub mirrors connected to their VDM sources and credit upstream components and team contributions individually."
     ],
     "quality": [
-      "Direct public links to every identified authored repository",
-      "Longitudinal Shell evidence from 2017 through current work",
-      "Configuration and dry-run patterns",
-      "Source-controlled operational knowledge"
+      "Ubuntu package workflows build and test on 24.04 LTS (Noble) and 26.04 LTS (Resolute), including signed feed verification.",
+      "JoomChecker publishes a JSON Schema so consuming workflows can check report structure.",
+      "OctoMailTest separates public diagnostics from identifying details and records outcomes by port and protocol.",
+      "The individual repository records distinguish maintained tools, team projects and historical integrations."
     ],
     "evidenceLinks": [
       {
-        "label": "Octoleo organization",
+        "label": "OctoLeo organisation",
         "url": "https://github.com/octoleo"
+      },
+      {
+        "label": "Ubuntu package installation",
+        "url": "https://get.vastdevelopmentmethod.com/assets/install.html?owner=octoleo"
+      },
+      {
+        "label": "JoomChecker",
+        "url": "https://github.com/octoleo/joomchecker"
+      },
+      {
+        "label": "OctoJpack",
+        "url": "https://github.com/octoleo/octojpack"
       },
       {
         "label": "OctoSync",
         "url": "https://github.com/octoleo/octosync"
+      },
+      {
+        "label": "OctoFlare",
+        "url": "https://github.com/octoleo/octoflare"
+      },
+      {
+        "label": "OctoMailTest",
+        "url": "https://github.com/octoleo/octomailtest"
+      },
+      {
+        "label": "OctoShield",
+        "url": "https://github.com/octoleo/octoshield"
+      },
+      {
+        "label": "OctoScribe",
+        "url": "https://github.com/octoleo/octoscribe"
       },
       {
         "label": "PlantUML for Gitea",
@@ -1089,43 +2133,65 @@
       }
     ],
     "flagship": false,
-    "rank": null
+    "rank": 31,
+    "keyEvidence": "The suite spans Joomla packaging and checks, signed distribution, remote operations and native desktop tools. Nine established OctoLeo utilities published Ubuntu package releases on 5 December 2026.",
+    "evidenceLimits": "The index counts each source lineage once. Llewellyn initiated the OctoApate and Octork repositories. Rolinevdm implemented the two applications. The Gitea integration builds on the upstream PlantUML project.",
+    "reviewedTo": "2026-12-21"
   },
   {
+    "featured": false,
+    "flagship": false,
+    "rank": 32,
+    "reviewedTo": "2026-12-21",
     "id": "truechristian-publishing",
     "slug": "truechristian-publication-systems",
     "name": "TrueChristian publication systems",
-    "eyebrow": "Shell · Python · Joomla publishing",
+    "eyebrow": "Publishing · multilingual archives · church systems",
     "status": "Maintained public ecosystem",
-    "featured": false,
-    "summary": "A focused engineering estate for scheduled Scripture and devotional publication, Joomla delivery, sermon distribution, and print-ready hymn production.",
-    "value": "These projects connect automation to real publication outputs: scheduled Shell workflows, CMS modules and components, and a Python document-production engine. They show small operational systems and larger publishing products in one maintained domain.",
-    "role": "Architect, author, and maintainer across the public TrueChristian organization, as identified by the user.",
-    "stack": ["Shell", "Python", "PHP", "Joomla", "Markdown", "PDF"],
+    "summary": "TrueChristian combines daily Scripture publishing, Joomla delivery and print production with a multilingual magazine, a searchable history archive and a shared website theme.",
+    "value": "Readers can follow a translated article to its English source, move from an event on a timeline to a historical account, or download material for offline reading. Editors can correct a source article while preserving its identity and links.",
+    "role": "Publishing systems architect, developer and maintainer. Author of the church relationship management specification.",
+    "stack": [
+      "Bash",
+      "Python",
+      "PHP",
+      "Joomla",
+      "Markdown",
+      "PDF",
+      "Astro",
+      "TypeScript",
+      "OpenAI Batch API",
+      "GitHub Actions",
+      "Playwright"
+    ],
     "architecture": [
-      "Shell projects maintain recurring Daily Light, Daily Scripture, and web witness publication.",
-      "Joomla modules and the Sermon Distributor connect maintained content streams to CMS delivery.",
-      "The Hymn Booklet Generator converts structured Markdown and TOML into reading and imposed print PDFs."
+      "Scheduled scripts maintain Daily Light, Daily Scripture and Witnesses. Joomla modules and Sermon Distributor deliver content, while a Python tool turns Markdown and TOML into reading and print-ready hymn booklets.",
+      "Berean Voice stores eligible English articles, illustrations and publication credits. The translation service processes changed articles, reviews results and publishes accepted translations for the Remnant archive.",
+      "The magazine builds static reading pages, search indexes and RSS feeds by language. GetBible supplies Scripture on demand in the reader’s chosen edition.",
+      "The Anabaptist history timeline connects people, places and events to accounts in Martyrs’ Mirror. The shared theme also supplies navigation for the Amana camp meeting site."
     ],
     "interfaces": [
-      "Scheduled Shell publication",
-      "Joomla modules and components",
-      "Markdown and TOML authoring",
-      "Digital and press-ready PDF output"
+      "Article identifiers and source files",
+      "Translation batches and review",
+      "Static readers and Joomla sites",
+      "RSS, Markdown and print PDFs"
     ],
     "decisions": [
-      "Keep generated content distinct from the automation and application source that produces it.",
-      "Use formats maintainers can author directly while automating layout and distribution."
+      "Keep permanent article identifiers across corrections so a reader’s link survives editorial changes.",
+      "Check existing batch submissions before retrying paid work and pace new work within a shared monthly budget.",
+      "Keep an earlier publication available when the next build cannot verify every previously published article and language."
     ],
     "quality": [
-      "Seven directly linked public repositories",
-      "Long-running scheduled publication",
-      "Source-controlled Joomla delivery",
-      "Deterministic document generation"
+      "Archive checks for permission exclusions, duplicate identifiers, missing images and invalid markup",
+      "Translation review, correction and recovery with recorded submission history",
+      "Browser checks for search, timeline navigation and mobile reading",
+      "Shared theme validation and checks on previously published routes"
     ],
+    "keyEvidence": "The magazine supports English and 20 configured translation languages. The history project preserves earlier links into Martyrs’ Mirror. The church CRM specification separately documents membership, service planning, pastoral care and integration requirements.",
+    "evidenceLimits": "Translation availability varies by article. The CRM work covers requirements and acceptance scenarios, with implementation still to be established.",
     "evidenceLinks": [
       {
-        "label": "TrueChristian organization",
+        "label": "TrueChristian organisation",
         "url": "https://github.com/trueChristian"
       },
       {
@@ -1135,9 +2201,39 @@
       {
         "label": "Witnesses",
         "url": "https://github.com/trueChristian/witnesses"
+      },
+      {
+        "label": "Hymn Booklet Generator",
+        "url": "https://github.com/trueChristian/hymnbook-creator"
+      },
+      {
+        "label": "Berean Voice source archive",
+        "url": "https://github.com/trueChristian/berean-voice"
+      },
+      {
+        "label": "Translation and review",
+        "url": "https://github.com/trueChristian/berean-translation"
+      },
+      {
+        "label": "The Heartbeat of the Remnant",
+        "url": "https://github.com/trueChristian/remnant.truechristian.church"
+      },
+      {
+        "label": "Anabaptist Church History",
+        "url": "https://github.com/trueChristian/history.truechristian.church"
+      },
+      {
+        "label": "Shared website theme",
+        "url": "https://github.com/trueChristian/theme"
+      },
+      {
+        "label": "Amana camp meeting",
+        "url": "https://github.com/trueChristian/amana-aug-2026.truechristian.church"
+      },
+      {
+        "label": "Church relationship management specification",
+        "url": "https://github.com/trueChristian/crm-doc"
       }
-    ],
-    "flagship": false,
-    "rank": null
+    ]
   }
 ]

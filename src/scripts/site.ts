@@ -116,6 +116,7 @@ function selectCommand(index: number) {
   selectedCommand = (index + links.length) % links.length;
   for (const link of commandLinks) link.classList.remove("is-selected");
   links[selectedCommand]?.classList.add("is-selected");
+  links[selectedCommand]?.scrollIntoView({ block: "nearest" });
 }
 
 function openCommands() {

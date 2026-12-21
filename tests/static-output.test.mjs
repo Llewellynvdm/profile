@@ -114,13 +114,13 @@ test("the Pages artifact declares and indexes the custom domain", () => {
 test("core content is server-rendered and reflects the canonical source priorities", () => {
   assert.match(index, /Capability is shown through application/);
   assert.match(index, /Substantial systems, not isolated keywords/);
-  assert.match(index, /Thirteen source-reviewed records define the current case-study order/);
+  assert.match(index, /Explore 13 selected systems from 22 flagship briefs/);
   assert.match(index, /Canonical public engineering record/);
-  assert.match(index, /108 attributable, de-duplicated public repository lineages/);
+  assert.match(index, /191 public repositories are grouped by engineering/);
   assert.match(index, /Company leadership and long-term delivery/);
   assert.match(index, /Sustained responsibility, not isolated snapshots/);
   assert.match(index, /Joomla Component Builder/);
-  assert.match(index, /Kumwe CMS/);
+  assert.match(index, /Kumwe App/);
   assert.match(index, /Contact via Telegram/);
 });
 
@@ -152,4 +152,19 @@ test("built HTML contains no placeholders or retired highlighted claims", () => 
   assert.doesNotMatch(combined, /top 3%/i);
   assert.doesNotMatch(combined, /GitBible version 2|Summon index/i);
   assert.doesNotMatch(combined, /25\.17M|PUBLIC CHANGE FLOOR/i);
+});
+
+test("all expanded engineering briefs and evidence cards are rendered in static HTML", () => {
+  const projects = JSON.parse(readFileSync(new URL("../src/data/projects.json", import.meta.url)));
+  const evidence = readFileSync(new URL("evidence/index.html", dist), "utf8");
+  const sitemap = readFileSync(new URL("sitemap.xml", dist), "utf8");
+  assert.equal((evidence.match(/data-repository-card/g) ?? []).length, 191);
+  assert.equal((evidence.match(/data-tier="flagship"/g) ?? []).length, 22);
+  assert.match(evidence, /21 Dec 2026/);
+  for (const project of projects) {
+    const route = `projects/${project.slug}/`;
+    assert.ok(existsSync(new URL(route + "index.html", dist)), route);
+    assert.ok(sitemap.includes("https://llewellyn.vdm.io/" + route), route);
+    assert.ok(index.includes(`href="/${route}"`), route);
+  }
 });
