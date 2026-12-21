@@ -7,29 +7,48 @@ const featuredEcosystems = [
     name: "Joomla Component Builder & JoomEngine",
     label: "JCB & JoomEngine",
     mark: "J",
-    summary:
-      "Compiler-oriented Joomla development, reusable-code registries, packages, documentation and distribution.",
+    summary: "JCB compilation, browser and desktop workspaces, PHP and MariaDB in WebAssembly.",
   },
   {
     name: "JoomEngine AI / MCP",
     label: "Joomla MCP",
     mark: "M",
     summary:
-      "Typed, bounded and auditable Joomla administration for modern agent and intelligent-system workflows.",
+      "Native Joomla administration, controlled compilation and agent workflows in Playground.",
   },
   {
     name: "OctoLeo Automation & Deployment",
     label: "OctoLeo",
     mark: "$",
     summary:
-      "Bash-centred deployment, container, repository, release, networking and operator automation.",
+      "Deployment, desktop security, encrypted backups, energy monitoring and release automation.",
   },
   {
     name: "GetBible Scripture Platform",
     label: "GetBible",
     mark: "G",
     summary:
-      "Native integration, Python services, modern PHP, deterministic pipelines and public application surfaces.",
+      "Native extraction, study APIs, translation search and web, mobile and Telegram readers.",
+  },
+  {
+    name: "Kumwe App & Business Platform",
+    label: "Kumwe",
+    mark: "K",
+    summary:
+      "Visual page authoring, business records, native calculations, signed extensions and client SDKs.",
+  },
+  {
+    name: "VDM Enterprise Systems & ERP",
+    label: "ERP architecture",
+    mark: "E",
+    summary:
+      "Public design specifications for inventory, accounting, transaction controls and farm operations.",
+  },
+  {
+    name: "Christian Publishing & Ministry Systems",
+    label: "TrueChristian",
+    mark: "T",
+    summary: "Article archives, reviewed translations, multilingual search and daily publishing.",
   },
   {
     name: "Official Joomla Container Engineering",
@@ -59,11 +78,11 @@ const featuredEcosystems = [
   <div class="section-intro">
     <div>
       <p class="eyebrow">Canonical public engineering record</p>
-      <h2 id="estate-title">The evidence is an ecosystem, not a shortlist.</h2>
+      <h2 id="estate-title">Explore the public engineering record.</h2>
     </div>
     <p>
-      {repositories.length} attributable, de-duplicated public repository lineages are organised by engineering
-      significance. Forks, mirrors and generated delivery are not allowed to inflate the record.
+      {repositories.length} public repositories are grouped by engineering programme. Each project history
+      is counted once. Team contributions are labelled and demonstration forks are excluded.
     </p>
   </div>
 
@@ -76,7 +95,9 @@ const featuredEcosystems = [
           </span>
           <span>
             <strong>{ecosystem.label}</strong>
-            <small>{ecosystem.count} canonical repositories</small>
+            <small>
+              {ecosystem.count} {ecosystem.count === 1 ? "repository" : "repositories"}
+            </small>
             <p>{ecosystem.summary}</p>
           </span>
           <span class="estate-arrow" aria-hidden="true">

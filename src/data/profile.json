@@ -8,8 +8,8 @@
     "website": "https://vdm.io/llewellyn",
     "github": "https://github.com/Llewellynvdm",
     "gitea": "https://git.vdm.dev",
-    "summary": "A senior, hands-on software and systems architect whose work combines direct implementation with company leadership, client responsibility, infrastructure, operations, release ownership, security, open-source stewardship, teaching, and applied intelligent systems.",
-    "positioning": "I design and implement systems across the full engineering lifecycle: from domain modelling, architecture and data contracts through code generation, integration, validation, delivery, production operation, maintenance and responsible AI-assisted engineering."
+    "summary": "Senior software and systems architect, founder of Vast Development Method and lead developer of Joomla Component Builder. I design and build developer tools, business platforms and public services, and stay responsible for their operation, security and long-term maintenance.",
+    "positioning": "I work from business rules and data models through implementation, deployment and support. That takes me from PHP compilers and native C++ engines to browser workspaces, encrypted desktop storage and the controls that let AI agents work on a live application."
   },
   "differentiators": [
     {
@@ -41,12 +41,12 @@
       "note": "continuous operational responsibility supporting engineering judgement"
     },
     {
-      "value": "108",
-      "label": "canonical public repositories",
-      "note": "de-duplicated lineages; forks and mirrored histories excluded"
+      "value": "191",
+      "label": "public repository records",
+      "note": "one entry per lineage, with team work identified separately"
     },
     {
-      "value": "13",
+      "value": "22",
       "label": "source-reviewed flagship records",
       "note": "ordered by current CV and case-study significance"
     }
@@ -55,7 +55,7 @@
     {
       "id": "architecture",
       "label": "Architecture",
-      "description": "Boundaries, contracts, data models, generators, and maintainable platform structure."
+      "description": "Business rules, data models, compilers, native engines and reusable platform interfaces."
     },
     {
       "id": "delivery",
@@ -65,7 +65,7 @@
     {
       "id": "intelligence",
       "label": "Intelligent systems",
-      "description": "Guarded agents, MCP integration, deterministic transformation, and human-auditable automation."
+      "description": "Agent workspaces, MCP tools, device telemetry and automation with explicit operator control."
     },
     {
       "id": "leadership",
@@ -97,8 +97,16 @@
       "symbol": "P",
       "title": "PHP & Joomla engineering",
       "summary": "Deep framework, extension, compiler, package, migration, and production experience across Joomla generations.",
-      "application": "Joomla Component Builder, Kumwe CMS, Sermon Distributor, client platforms, official volunteer teams, maintenance work, and framework strategy.",
-      "evidence": ["jcb", "kumwe-cms", "sword", "scripture", "joomla-service"],
+      "application": "Joomla Component Builder generates extensions and imports existing components. Kumwe App uses PHP to render Studio designs. Sermon Distributor, client work and Joomla volunteer service span several framework generations.",
+      "evidence": [
+        "jcb",
+        "kumwe-cms",
+        "sword",
+        "scripture",
+        "joomla-service",
+        "kumwe-studio",
+        "playground"
+      ],
       "technologies": ["PHP", "Joomla 3–6", "Composer", "MVC", "CLI"]
     },
     {
@@ -108,8 +116,15 @@
       "title": "Python pipelines & tooling",
       "summary": "Deterministic transformation, validation, release orchestration, data integrity, and engineering automation.",
       "application": "Python work includes the fail-closed GetBible v3 builder, the released Librarian and MCP services, desktop tooling, study-data generation, and the Hymn Booklet Generator’s measured print-production pipeline.",
-      "evidence": ["librarian", "robot", "getbible-v3", "hymnbook-creator"],
-      "technologies": ["Python 3.10–3.14", "NDJSON", "Checksums", "PDF", "Validation"]
+      "evidence": [
+        "librarian",
+        "robot",
+        "getbible-v3",
+        "hymnbook-creator",
+        "getbible-api",
+        "octosolar"
+      ],
+      "technologies": ["Python 3", "NDJSON", "Checksums", "PDF", "Validation"]
     },
     {
       "id": "native-systems",
@@ -117,8 +132,8 @@
       "symbol": "C+",
       "title": "C & C++ systems work",
       "summary": "Long-standing C and C++ capability spanning application design, CLI tooling, ABI governance, deterministic native output, cross-platform builds, and conformance testing.",
-      "application": "Public C++ evidence includes Game of Life and Go Fish from 2020. Current work advances that record through GetBibleSWORD’s C++20 engine, stable C ABI, and the native Zend/PHP extension.",
-      "evidence": ["getbiblesword", "sword", "cpp-public-lineage"],
+      "application": "The C++ record begins with Game of Life and Go Fish in 2020 and extends to SWORD extraction, Kumwe’s calculation engine, Zend bindings and a PDO bridge for MariaDB in the browser.",
+      "evidence": ["getbiblesword", "sword", "cpp-public-lineage", "kumwe-engine", "php-wasm"],
       "technologies": ["C++", "C++20", "C", "C ABI", "CMake", "Zend/PHP"]
     },
     {
@@ -127,8 +142,8 @@
       "symbol": "TS",
       "title": "JavaScript & TypeScript",
       "summary": "Typed integration layers, protocol servers, web interfaces, API clients, and constrained automation.",
-      "application": "Joomla MCP exposes a typed, source-catalogued tool surface with guarded writes; GetBible adds a hardened Telegram application, a TypeScript web client, and JavaScript Scripture embedding.",
-      "evidence": ["joomla-mcp", "robot"],
+      "application": "Kumwe Studio turns structured content into editable layouts. JoomEngine Code runs beside Joomla in the browser. The GetBible reader and Telegram Mini App share search and study services.",
+      "evidence": ["joomla-mcp", "robot", "kumwe-studio", "playground", "getbible-ecosystem"],
       "technologies": ["TypeScript", "JavaScript", "MCP", "Node.js"]
     },
     {
@@ -137,8 +152,16 @@
       "symbol": "↔",
       "title": "API design & integration",
       "summary": "Designing stable machine interfaces, route catalogues, serialization contracts, validation, and compatibility boundaries.",
-      "application": "Versioned static API publication, C ABI design, Python and PHP libraries, Kumwe's generated REST/OpenAPI, CLI and MCP contracts, Joomla Web Services, web clients, and long-lived professional integrations.",
-      "evidence": ["kumwe-cms", "joomla-mcp", "librarian", "robot", "scripture"],
+      "application": "The GetBible API brings versioned data, live queries and search together. Kumwe generates REST, CLI and MCP contracts, while a Rust service provides JCB network availability data.",
+      "evidence": [
+        "kumwe-cms",
+        "joomla-mcp",
+        "librarian",
+        "robot",
+        "scripture",
+        "getbible-api",
+        "jcb"
+      ],
       "technologies": ["REST", "MCP", "NDJSON", "JSON", "C ABI"]
     },
     {
@@ -147,7 +170,7 @@
       "symbol": "$",
       "title": "Bash, Linux & automation",
       "summary": "Product-scale Shell engineering, operational scripting, repeatable environments, server administration, release tooling, and fail-closed delivery workflows.",
-      "application": "OctoJoom, the wider Octoleo tool family, JoomEngine’s deterministic image pipeline, GetBible API v2, server backup tooling, and current Incus/OpenCode environments provide direct public evidence.",
+      "application": "OctoJoom, the wider OctoLeo tool family, JoomEngine’s deterministic image pipeline, GetBible API v2, server backup tooling, and current Incus/OpenCode environments provide direct public evidence.",
       "evidence": ["octojoom", "joomengine-containers", "opencode-platform", "colibri-setup"],
       "technologies": ["Bash", "Linux", "Docker", "systemd", "SSH", "Git", "AWK"]
     },
@@ -157,15 +180,17 @@
       "symbol": "▣",
       "title": "Containers, CI/CD & releases",
       "summary": "Multi-architecture images, reproducible builds, gated publication, package release, and production-aware delivery.",
-      "application": "JoomEngine’s generated image matrix, OctoJoom’s deployment control, official Joomla images, cross-architecture native releases, package publication, and reproducible Incus environments.",
+      "application": "The official Joomla images, JoomEngine build variants and OctoJoom deployment tools cover the container lifecycle. OctoLeo and GetBible also publish signed Ubuntu packages with install and upgrade checks.",
       "evidence": [
         "joomengine-containers",
         "octojoom",
         "joomla-docker",
         "robot",
-        "opencode-platform"
+        "opencode-platform",
+        "octoleo-automation",
+        "getbible-api"
       ],
-      "technologies": ["Docker", "GitHub Actions", "OCI", "x86_64", "arm64"]
+      "technologies": ["Docker", "GitHub Actions", "OCI", "x86_64", "arm64", "APT", "DEB"]
     },
     {
       "id": "security",
@@ -173,8 +198,16 @@
       "symbol": "⌾",
       "title": "Security & incident response",
       "summary": "Operational hardening, credential boundaries, guarded changes, recovery, auditing, and maintainable controls.",
-      "application": "Production server responsibility, Vaultwarden-backed operations, Kumwe's typed policies and isolated portal, explicit MCP write guards, and isolated development environments.",
-      "evidence": ["kumwe-cms", "joomla-mcp", "robot", "opencode-platform", "professional-record"],
+      "application": "OctoVault separates encrypted working folders from recoverable backups. OctoShield manages workstation policy. Kumwe, Vaultwarden operations and agent workspaces apply scoped access, audit trails and explicit approval.",
+      "evidence": [
+        "kumwe-cms",
+        "joomla-mcp",
+        "robot",
+        "opencode-platform",
+        "professional-record",
+        "octovault",
+        "ductor"
+      ],
       "technologies": ["Secrets boundaries", "Audit", "Recovery", "Least privilege"]
     },
     {
@@ -193,8 +226,17 @@
       "symbol": "⌘",
       "title": "Developer tooling",
       "summary": "Tools that encode architecture, reduce drift, and make correct work repeatable across teams and projects.",
-      "application": "JCB, Kumwe's definition-driven business runtime and extension SDK, Super Powers, Octoleo’s Shell utilities, GetBible builders and libraries, native extraction tooling, MCP integration, and reproducible engineering environments.",
-      "evidence": ["jcb", "kumwe-cms", "octojoom", "joomengine-containers", "opencode-platform"],
+      "application": "JCB models and compiles Joomla extensions. Playground runs the result, JoomChecker inspects the package and the Kumwe Extension SDK verifies extension contracts before installation.",
+      "evidence": [
+        "jcb",
+        "kumwe-cms",
+        "octojoom",
+        "joomengine-containers",
+        "opencode-platform",
+        "playground",
+        "php-wasm",
+        "octoleo-automation"
+      ],
       "technologies": ["Generators", "Registries", "CLI", "Build systems"]
     },
     {
@@ -203,8 +245,15 @@
       "symbol": "AI",
       "title": "AI & MCP integration",
       "summary": "Connecting reasoning systems to real engineering environments through typed, constrained, auditable interfaces.",
-      "application": "Joomla MCP and OpenCode platform work combine protocol tooling with credential, network, write, and environment boundaries.",
-      "evidence": ["joomla-mcp", "opencode-platform", "colibri-setup"],
+      "application": "A JoomEngine agent can edit a component, compile it and inspect the installed result. Ductor provisions worker environments and GetBible exposes dedicated research tools for comparing translations.",
+      "evidence": [
+        "joomla-mcp",
+        "opencode-platform",
+        "colibri-setup",
+        "playground",
+        "ductor",
+        "getbible-api"
+      ],
       "technologies": ["MCP", "Agents", "Tool contracts", "Guarded writes"]
     },
     {
@@ -213,7 +262,7 @@
       "symbol": "OS",
       "title": "Open-source leadership",
       "summary": "Architecture, release stewardship, maintenance, contributor support, and responsibility for systems used beyond one organization.",
-      "application": "Long-term JCB stewardship, official Joomla service, Joomla Docker work, and direct responsibility for the public GetBible, JoomEngine, Octoleo, and TrueChristian engineering estates.",
+      "application": "Long-term JCB stewardship, official Joomla service, Joomla Docker work, and direct responsibility for the public GetBible, JoomEngine, OctoLeo, and TrueChristian engineering estates.",
       "evidence": [
         "jcb",
         "joomla-service",
@@ -230,9 +279,56 @@
       "symbol": "¶",
       "title": "Documentation & communication",
       "summary": "Making complex systems legible through specifications, reference material, implementation notes, talks, and teaching.",
-      "application": "Project documentation, Kumwe's indexed operator and architecture manuals, Joomla community service, conference sessions, mentoring, and technical training.",
-      "evidence": ["jcb", "kumwe-cms", "joomla-service", "professional-record", "librarian"],
+      "application": "Llewellyn wrote the JCB contextual compilation white paper and contributed to public ERP specifications. He also maintains operator manuals, presents at conferences and mentors developers.",
+      "evidence": [
+        "jcb",
+        "kumwe-cms",
+        "joomla-service",
+        "professional-record",
+        "librarian",
+        "erp-architecture"
+      ],
       "technologies": ["Technical writing", "Teaching", "Conference speaking", "Mentoring"]
+    },
+    {
+      "id": "browser-runtime",
+      "group": "architecture",
+      "symbol": "W",
+      "title": "Compilers & browser runtimes",
+      "summary": "Bringing an existing server application into a browser while preserving its PHP and database behaviour.",
+      "application": "JCB compiles a Joomla extension. Playground runs the installer using PHP with 64-bit integers and a MariaDB WebAssembly bridge. The developer can inspect the code and export the site.",
+      "evidence": ["jcb", "playground", "php-wasm"],
+      "technologies": ["WebAssembly", "PHP", "MariaDB", "PDO"]
+    },
+    {
+      "id": "business-systems",
+      "group": "architecture",
+      "symbol": "Σ",
+      "title": "ERP & business systems",
+      "summary": "Translating business rules into data models, permissions, transactions and verifiable acceptance criteria.",
+      "application": "The public ERP studies trace stock and accounting operations. Kumwe expresses business definitions as typed records, approvals and reports with a native engine for exact calculations.",
+      "evidence": ["erp-architecture", "kumwe-cms", "kumwe-engine"],
+      "technologies": ["ERP", "Accounting", "Transactions", "Schema design"]
+    },
+    {
+      "id": "native-clients",
+      "group": "delivery",
+      "symbol": "UI",
+      "title": "Desktop & mobile applications",
+      "summary": "Designing for local storage, intermittent connectivity, native controls and cross-platform delivery.",
+      "application": "The GetBible Flutter client keeps study material on the device. OctoVault exposes vault and backup operations in GNOME, while JoomEngine Desktop preserves a working Joomla site between sessions.",
+      "evidence": ["getbible-flutter", "octovault", "playground"],
+      "technologies": ["Dart", "Flutter", "GNOME", "Offline storage"]
+    },
+    {
+      "id": "device-automation",
+      "group": "intelligence",
+      "symbol": "↯",
+      "title": "Energy & device telemetry",
+      "summary": "Combining live measurements, historical replay and operator-reviewed control of physical equipment.",
+      "application": "OctoViCon reads Victron equipment and OctoECon reads an Ecowitt weather station. OctoSolar evaluates export decisions against those readings and supports replay before live operation.",
+      "evidence": ["octosolar"],
+      "technologies": ["MQTT", "Python", "Victron ESS", "Ecowitt"]
     }
   ],
   "technologyDomains": [
@@ -243,8 +339,8 @@
     },
     {
       "name": "C++",
-      "context": "Native extraction, stable interfaces, cross-architecture delivery and formal foundations",
-      "evidence": ["getbiblesword", "sword"]
+      "context": "Native calculation and Scripture extraction engines, stable interfaces and conformance tests",
+      "evidence": ["kumwe-engine", "getbiblesword", "sword"]
     },
     {
       "name": "C",
@@ -263,8 +359,8 @@
     },
     {
       "name": "TypeScript",
-      "context": "MCP servers, typed tools, browser systems and guarded agent workflows",
-      "evidence": ["joomla-mcp", "robot"]
+      "context": "Visual page composition, browser development tools, protocol servers and agent workflows",
+      "evidence": ["kumwe-studio", "playground", "joomla-mcp"]
     },
     {
       "name": "JavaScript",
@@ -284,7 +380,32 @@
     {
       "name": "Linux",
       "context": "Production operations, service lifecycle, networking, security, continuity and performance boundaries",
-      "evidence": ["octojoom", "opencode-platform", "colibri-setup"]
+      "evidence": ["octovault", "ductor", "octojoom", "opencode-platform", "colibri-setup"]
+    },
+    {
+      "name": "WebAssembly",
+      "context": "PHP with 64-bit integers and persistent MariaDB for browser-based Joomla development",
+      "evidence": ["php-wasm", "playground"]
+    },
+    {
+      "name": "Dart",
+      "context": "Native Flutter reader, offline study and typed client libraries for Kumwe",
+      "evidence": ["getbible-flutter", "kumwe-cms"]
+    },
+    {
+      "name": "Rust",
+      "context": "The JCB availability directory serves prepared network data from memory and accepts monitoring updates",
+      "evidence": ["jcb"]
+    },
+    {
+      "name": "GNOME",
+      "context": "Desktop controls for encrypted storage, backup recovery and workstation policy",
+      "evidence": ["octovault", "octoleo-automation"]
+    },
+    {
+      "name": "Ansible",
+      "context": "Deploying isolated agent workers and persistent services over SSH",
+      "evidence": ["ductor", "opencode-platform"]
     }
   ],
   "timeline": [
@@ -339,9 +460,14 @@
       "detail": "Application and web delivery through Vast Development Method in a multi-stakeholder programme context."
     },
     {
+      "period": "2026",
+      "title": "Browser runtimes and business platforms",
+      "detail": "JoomEngine Playground brings Joomla development to the browser. Kumwe App integrates visual page authoring, reusable business libraries and native calculation services."
+    },
+    {
       "period": "Current",
       "title": "Applied AI, MCP and intelligent systems",
-      "detail": "Joomla MCP, hardened agent environments, local CPU/NVMe inference, deterministic data pipelines and guarded automation extend an established engineering base."
+      "detail": "JoomEngine Skills, native Joomla MCP, Ductor and OpenCode link agent workspaces to controlled builds, tests and deployments alongside local CPU/NVMe inference."
     }
   ],
   "professionalRecord": [
@@ -422,5 +548,6 @@
   "confidentiality": {
     "title": "Public evidence is the lower bound",
     "detail": "Substantial proprietary work for commercial and institutional clients remains confidential. Public repositories provide inspectable examples of architecture, implementation, release and maintenance without exposing private systems, client infrastructure or internal methods."
-  }
+  },
+  "reviewedTo": "2026-12-21"
 }

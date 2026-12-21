@@ -1,6 +1,8 @@
 ---
 import profile from "../data/profile.json";
 
+import repositories from "../data/repositories.json";
+
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -27,7 +29,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div>
         <dt>Public evidence</dt>
-        <dd>108 canonical repositories</dd>
+        <dd>{repositories.length} public repositories</dd>
       </div>
       <div>
         <dt>Operating range</dt>

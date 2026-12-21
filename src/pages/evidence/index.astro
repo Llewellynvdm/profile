@@ -3,6 +3,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import projects from "../../data/projects.json";
 import repositories from "../../data/repositories.json";
 
+import profile from "../../data/profile.json";
+
+const teamCount = repositories.filter((r) => r.attribution === "team").length;
+const review = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(
+  new Date(profile.reviewedTo),
+);
 const base = import.meta.env.BASE_URL;
 const tierOrder = {
   flagship: 0,
@@ -47,7 +53,7 @@ const formatNumber = (value: number | null) =>
 
 <BaseLayout
   title="Canonical Public Engineering Evidence | Llewellyn van der Merwe"
-  description="A complete, searchable and de-duplicated index of 108 attributable public engineering repositories, ordered by professional significance."
+  description={`Search ${repositories.length} public repository records by ecosystem, technology and evidence tier, with direct source links and credited roles.`}
   pageClass="evidence-page"
 >
   <header class="evidence-hero section-shell">
@@ -81,7 +87,7 @@ const formatNumber = (value: number | null) =>
         </div>
         <div>
           <dt>Latest review</dt>
-          <dd>13 Aug 2026</dd>
+          <dd>{review}</dd>
         </div>
       </dl>
     </div>
@@ -98,8 +104,8 @@ const formatNumber = (value: number | null) =>
         <div>
           <h3>Flagship</h3>
           <p>
-            The 13 source-reviewed records that carry the strongest current case-study and CV
-            significance.
+            The {flagshipCount} projects with detailed engineering briefs on architecture, decisions,
+            validation and maintenance.
           </p>
         </div>
       </article>
@@ -135,10 +141,9 @@ const formatNumber = (value: number | null) =>
       </article>
     </div>
     <p class="evidence-scope-note">
-      Public repository history is a lower bound on the professional record. Confidential commercial
-      and institutional systems, private infrastructure and internal methods are intentionally not
-      exposed. Dated metrics remain attached to their individual evidence snapshots and are not
-      summed into vanity totals.
+      {repositories.length - teamCount} records document direct contributions and {teamCount} describe
+      team implementations. Each entry identifies the role and the evidence behind it. Historical measurements
+      retain their original dates. Confidential systems remain outside this index.
     </p>
   </section>
 
@@ -232,6 +237,10 @@ const formatNumber = (value: number | null) =>
                   : "Historical source record";
           const searchCorpus = [
             repository.repository,
+            repository.name,
+            ...(repository.aliases ?? []),
+            linkedProject?.name,
+            repository.attribution === "team" ? "team contribution" : "",
             repository.owner,
             repository.ecosystem,
             repository.status,
@@ -257,7 +266,10 @@ const formatNumber = (value: number | null) =>
                 </span>
                 <span class="repository-year">#{repository.rank}</span>
               </div>
-              <p class="repository-owner">{repository.repository}</p>
+              <p class="repository-owner">
+                {repository.repository}
+                {repository.attribution === "team" && " · Team contribution"}
+              </p>
               <h3>{repository.name}</h3>
               <p class="repository-summary">{repository.purpose}</p>
               <dl class="repository-meta">
@@ -281,6 +293,12 @@ const formatNumber = (value: number | null) =>
               <details>
                 <summary>Professional and technical evidence</summary>
                 <p>{repository.significance}</p>
+                <p>{repository.status}</p>
+                {repository.aliases?.map((alias) => (
+                  <p>
+                    Earlier record · <a href={`https://github.com/${alias}`}>{alias}</a>
+                  </p>
+                ))}
                 <ul>
                   {repository.technologies.map((technology) => (
                     <li>{technology}</li>
@@ -289,7 +307,9 @@ const formatNumber = (value: number | null) =>
                 <dl class="repository-evidence-metrics">
                   {repository.metrics.commits !== null && (
                     <div>
-                      <dt>Verified commits</dt>
+                      <dt>
+                        {repository.metricBasis === "github" ? "GitHub commits" : "Audited commits"}
+                      </dt>
                       <dd>{formatNumber(repository.metrics.commits)}</dd>
                     </div>
                   )}
@@ -306,7 +326,28 @@ const formatNumber = (value: number | null) =>
                     </div>
                   )}
                 </dl>
+                {repository.accountActivity && (
+                  <p>
+                    GitHub also lists {formatNumber(repository.accountActivity.commits)}{" "}
+                    default-branch commits by Llewellynvdm through{" "}
+                    {repository.accountActivity.through}, including merges. This account filter
+                    differs from the earlier audit.
+                  </p>
+                )}
+                {repository.metricBasis === "github" && (
+                  <p>
+                    Default-branch commits attributed to Llewellynvdm, including merges, as of{" "}
+                    {review}.
+                  </p>
+                )}
                 <small>{repository.note}</small>
+                {repository.evidenceUrl && repository.evidenceUrl !== repository.url && (
+                  <p>
+                    <a href={repository.evidenceUrl} rel="noopener noreferrer" target="_blank">
+                      View supporting evidence ↗
+                    </a>
+                  </p>
+                )}
               </details>
               <div class="repository-actions">
                 <a href={repository.url} target="_blank" rel="noopener noreferrer">

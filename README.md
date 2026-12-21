@@ -8,8 +8,34 @@ architectural decisions, and direct public sources.
 Expected production URL:
 [https://llewellyn.vdm.io/](https://llewellyn.vdm.io/)
 
-Production publication is intentionally limited to the `main` branch. Feature branches and pull
-requests validate the complete static output but do not publish the live site.
+Production publication is limited to the `main` branch. Run the checks locally on feature branches.
+Pull requests run the same validation without publishing the live site.
+
+## Evidence review of 21 December 2026
+
+The [evidence index](src/data/repositories.json) covers **191 distinct public repository histories**
+with 22 flagship, 47 major, 83 supporting and 39 historical or foundation records. The home page
+highlights 13 of the [32 engineering briefs](src/data/projects.json). All 22 flagship briefs and
+10 supporting briefs are available from the project index and keyboard search. Every previous
+brief keeps its original URL.
+
+The earlier 108 entries include one duplicate history. All 20 commits of
+`Llewellynvdm/Joomla-Daily-Scripture` are present in `trueChristian/Joomla-Daily-Scripture`.
+Counting it once and adding 84 histories gives 191. Search still accepts the earlier repository
+names, including `Kumwe/cms` for `kumwe/app` and `getbible/flutter` for `getbible/app`.
+
+| Area                    | Added histories | Coverage                                                                           |
+| ----------------------- | --------------: | ---------------------------------------------------------------------------------- |
+| Kumwe                   |              38 | Studio, native Engine, business services, SDKs and clients                         |
+| JoomEngine              |              14 | Playground, PHP-WASM, JCB, skills and MCP integrations                             |
+| OctoLeo                 |              14 | Vault recovery, Victron energy control, Joomla package checks and Linux operations |
+| Vast Development Method |               7 | Ductor, ERP specifications and documentation                                       |
+| True Christian          |               7 | Editorial, translation, publishing and teaching systems                            |
+| GetBible                |               4 | Publication, Scripture data and client delivery                                    |
+
+The Playground brief covers 11 configured demonstration forks together. They do not increase the
+repository count. ERP documentation establishes the published business rules and design work.
+Delivery status is specific to each system.
 
 ## Architecture
 
@@ -43,12 +69,21 @@ npm run dev
 
 Astro prints the local preview URL. The production site is served from the domain root.
 
-## CV PDF regeneration
+## CV and PDF regeneration
 
-The downloadable CVs are generated from the canonical Markdown in `sources/`:
+Edit the narrative in `sources/Executive_CV.md` and `sources/Exhaustive_CV.md`. The repository
+catalogue between the two `catalogue` markers in the exhaustive CV comes from
+`src/data/repositories.json`. Edit that JSON to change an entry. The sync command regenerates
+the catalogue and both web editions, preserving the route front matter. The check runs with
+`npm test` and reports drift without modifying files.
+
+After updating the evidence or CV narrative, run these commands in order.
 
 ```bash
+npm run sync:cvs
+node scripts/sync-cvs.mjs --check
 npm run build:pdfs
+npm run validate
 ```
 
 The build uses the tracked Pandoc template, explicit page-break filter, and portrait in
@@ -93,42 +128,48 @@ To add a project:
 2. Include purpose, role, architecture, interfaces, decisions, quality/maintenance evidence, stack,
    and at least one direct HTTPS source.
 3. Reference the project `id` from relevant capabilities or technology domains.
-4. Run `npm run validate`.
+4. Keep existing slugs stable. For a flagship, match its rank to exactly one lead repository.
+5. Run `npm run validate`.
 
 The generated project route comes from `src/pages/projects/[slug].astro`; no page component is
 required for each additional project.
 
-To update the public repository evidence:
+### Maintaining the evidence index
 
-1. Add or revise the record in `src/data/repositories.json`.
-2. Classify substantial authored source as `flagship` or `system`; keep generated packages, static
-   data, mirrors, metadata, and historical output in `catalogue`.
-3. Describe what the source demonstrates rather than using repository volume as a proxy for
-   expertise.
-4. Add `projectId` only when a matching deep engineering brief exists in `projects.json`.
-5. Run `npm run validate`.
+1. Review the default branch, dated releases, source files, and individual commit attribution.
+   Check transfers and shared history before assigning one canonical `owner/name` and URL.
+   Add former names to `aliases` and retain older work under its appropriate tier.
+2. Use `flagship` for the lead repository of a flagship brief, `major` for substantial systems,
+   `supporting` for related tools and libraries, and `historical / foundation` for earlier work.
+   Keep ranks contiguous and link `projectId` only to an existing brief.
+3. Record purpose, technologies, specific contributions, significance, dates, status and a
+   public source. Keep the review date distinct from the most recent contribution.
+4. Reconcile the source register, tier summaries, formulas, evidence links and dated notes in
+   [Evidence_Ledger.xlsx](sources/Evidence_Ledger.xlsx). This is an independent workbook.
+   The Markdown synchronisation command does not edit it.
+5. Check the overview totals, capability links, featured systems and narrative in both CVs.
+   Update the expected inventory in the tests and this review summary. Regenerate the CVs
+   and validate as described above.
 
-The complete searchable index is generated by `src/pages/evidence/index.astro`; its core content and
-native disclosures remain usable without JavaScript.
+The complete index is generated by `src/pages/evidence/index.astro`. All records and disclosures
+remain accessible without JavaScript. Search, ecosystem, tier and technology filters can be
+combined and shared as a URL.
 
 ## Evidence discipline
 
-The supplied executive CV, exhaustive CV, and canonical professional source workbook are the
-primary sources of truth. Public project links substantiate implementation details. The site
-deliberately:
-
-- separates Joomla engineering since 2008 from the official volunteer record beginning in 2016;
-- identifies current previews and active validation work without presenting them as completed
-  production certification;
-- marks incomplete degree study explicitly;
-- avoids invented outcomes, client metrics, skill percentages, proficiency bars, and unverifiable
-  rankings;
-- preserves 108 attributable, de-duplicated public repository lineages and excludes forks;
-- presents the 13 source-reviewed flagship records in their canonical professional order;
-- keeps repository metrics attached to dated individual snapshots instead of summing them into
-  vanity totals.
-
-Update claims only when they are supported by the professional record or a stable public source.
+- **Attribution.** 187 entries identify direct contributions. Four credit team work explicitly.
+  These are `octoleo/octoapate`, `octoleo/octork`, `getbible/sword-modules` and
+  `vast-development-method/dolibarr-doc`. Their role descriptions explain the division of work.
+  They carry no personal implementation totals.
+- **Metrics.** `metricBasis` distinguishes earlier identity-matched audits from GitHub account
+  activity. The latter counts default-branch commits attributed to `Llewellynvdm`, including
+  merges. Where both exist, `accountActivity` keeps the newer observation separate from the
+  earlier `metrics`. Retain the original measurement dates and leave unknown values empty.
+  Do not add these measurements together.
+- **Scope.** Distinguish releases, previews, architecture specifications, generated distributions
+  and team contributions. Exclude confidential implementations and standalone fork counts.
+  Keep Joomla engineering since 2008 separate from official volunteer service beginning in 2016.
+  Identify incomplete study explicitly. Publish only substantiated outcomes.
 
 ## Design system and theme behaviour
 

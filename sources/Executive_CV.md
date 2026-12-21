@@ -4,13 +4,13 @@
 
 **Senior Software & Systems Architect | PHP/Joomla Platform Engineer | Linux/DevOps & Applied AI**
 
-![Llewellyn van der Merwe — professional portrait](../project_sources/06-llewellyn_2024-11-25_closer.jpg)
+![Llewellyn van der Merwe — professional portrait](../scripts/pdf/assets/llewellyn-van-der-merwe.jpg)
 
 **Windhoek, Namibia**  
 **Primary contact:** [Contact via Telegram](https://t.me/llewellynvdm)  
 [Professional website](https://vdm.io/llewellyn) · [GitHub](https://github.com/Llewellynvdm) · [Company engineering estate](https://git.vdm.dev/)
 
-**Current to 13 August 2026**
+**Current to 21 December 2026**
 
 Llewellyn van der Merwe is a senior, hands-on software and systems architect who combines direct engineering depth with company leadership, client responsibility, infrastructure ownership and long-term open-source stewardship. His work spans the complete engineering lifecycle:
 
@@ -29,6 +29,8 @@ That breadth is integrated rather than incidental. It allows him to move from a 
 Much of the public engineering record predates modern generative coding systems. Long-running repositories preserve dated evidence of original, hands-on work and continued support across changing Joomla, PHP, Linux, container and delivery environments. His more recent MCP and applied-AI systems extend that established architecture and automation practice rather than replacing it.
 
 He remains an active engineer while directing company and technical work. He is comfortable operating with substantial autonomy, but also invests deliberately in documentation, code review, internships, mentoring and helping developers progress from implementation toward architectural thinking.
+
+At Vast Development Method, Llewellyn leads projects that bring those disciplines together. A Joomla developer can now compile, run and debug an extension in a browser. A Kumwe editor can compose a page visually and publish it through the same PHP application that governs business records. Both tools put complex engineering decisions within reach of the person doing the work.
 
 ## Core Value Proposition
 
@@ -57,6 +59,10 @@ Linux administration; Docker and Compose; Bash automation; CI/CD; packaging and 
 
 Python libraries and deterministic data pipelines; C/C++ and native PHP extension work; JavaScript/TypeScript browser and service development; CSS and responsive interfaces; MCP integration; local CPU/NVMe inference; AI-agent environments; authenticated and auditable automation.
 
+### Enterprise software, client applications and devices
+
+ERP modelling and transaction rules, WebAssembly runtimes, native GNOME applications, Flutter and Dart clients, secure local storage, IoT telemetry and weather-aware energy control. Public work includes a [technical paper on contextual compilation](https://github.com/joomengine/architecture) and specifications for business systems.
+
 # Leading Public Engineering Evidence
 
 ## Joomla Component Builder
@@ -66,32 +72,38 @@ Python libraries and deterministic data pipelines; C/C++ and native PHP extensio
 
 A multi-generation Joomla extension-development engine and compiler-like build platform supporting Joomla 3 through 6. It brings schema and interface modelling, reusable powers, code generation, packaging and Git-backed distribution into a coherent developer platform.
 
-JCB is the clearest public expression of Llewellyn’s principal-level architecture and sustained stewardship. Its public history runs from January 2016 to May 2026, while the project manifest records development from April 2015. It demonstrates platform design, PHP/Joomla depth, generator architecture, compatibility engineering, release ownership and the maintenance of a system used to create and evolve other systems. An identity-aware audit dated 18 July 2026 records 959 attributable commits across its canonical public history; changed-line volume includes delivered generated output and is therefore not presented as manually typed source.
+JCB is the clearest public expression of Llewellyn’s principal-level architecture and sustained stewardship. The project manifest records development from April 2015 and its public history starts in January 2016. JCB 6.2 can bring existing components, SQL schemas and PHP libraries into editable models and generate permission-aware JSON:API endpoints. Dedicated Joomla 6 compiler templates are in 6.3 alpha. It demonstrates platform design, PHP/Joomla depth, generator architecture, compatibility engineering, release ownership and the maintenance of a system used to create and evolve other systems. An identity-aware audit dated 18 July 2026 records 959 attributable commits across its canonical public history; changed-line volume includes delivered generated output and is therefore not presented as manually typed source.
+
+## JoomEngine Playground and Desktop
+
+**[Playground](https://github.com/joomengine/playground) · [PHP-WASM int64](https://github.com/joomengine/php-wasm-int64) · [MariaDB WASM Bridge](https://github.com/joomengine/mariadb-wasm-bridge)**
+
+A developer can open Joomla in a browser, edit a component in JoomEngine Code, test its installer and export a working site. PHP runs with 64-bit integers and the PDO bridge executes queries in MariaDB. [JoomEngine Desktop](https://github.com/joomengine/joomengine) preserves the workspace between sessions. The same platform supports [eleven independently configured extension demonstrations](https://github.com/leading-playground).
 
 ## OctoJoom
 
 **[octoleo/octojoom](https://github.com/octoleo/octojoom)**  
 **Creator, principal Bash engineer and long-term maintainer**
 
-A cross-platform Bash utility for deploying and managing Dockerised Joomla and OpenSSH environments through both interactive and direct command-line workflows. Its dated public history runs from May 2021 to February 2026. Current implementation includes approximately 6,573 lines of Bash organised across 175 functions and 71 authored commits.
+A cross-platform Bash utility for deploying and managing Dockerised Joomla and OpenSSH environments through both interactive and direct command-line workflows. Its public history starts in May 2021. The July 2026 review recorded approximately 6,573 lines of Bash organised across 175 functions and 71 authored commits.
 
-OctoJoom demonstrates advanced Bash engineering, operator-focused interface design, Docker and Compose operations, Traefik and Portainer integration, OpenSSH, ACME and Cloudflare DNS certificate automation, persistent-volume lifecycle, permissions repair, backup and remote migration. It shows Llewellyn’s ability to turn infrastructure knowledge into a practical platform that can be operated consistently beyond his own workstation.
+OctoJoom demonstrates advanced Bash engineering, operator-focused interface design, Docker and Compose operations, Traefik and Portainer integration, OpenSSH, ACME and Cloudflare DNS certificate automation, persistent-volume lifecycle, permissions repair, backup and remote migration. Version 3.9.3 supports cloning a complete environment and moving its files, database and Compose configuration over SSH with verification at the destination.
 
 ## Joomla MCP
 
-**[joomengine/joomla-mcp](https://github.com/joomengine/joomla-mcp)**  
+**[Native Joomla MCP](https://github.com/joomengine/mcp_component) · [TypeScript implementation](https://github.com/joomengine/joomla-mcp) · [Playground MCP](https://github.com/joomengine/mcp)**\
 **Project architect, principal implementer and maintainer**
 
 An embeddable library and self-hosted Model Context Protocol implementation for Joomla administration through bounded, auditable semantic actions. It supports Joomla API and Joomla-native companion paths, guarded writes, principal-bound grants, plans, idempotency, locks, audit events, verification, stdio transport and authenticated Streamable HTTP.
 
-The public `@joomengine/joomla-mcp` 0.7.0 package is supported by typed packaging and OCI, Compose and systemd deployment foundations. Its source-backed catalogue covers all 236 Joomla 6.1 core Web Services route templates across 36 core resource bases. The project connects Llewellyn’s mature Joomla architecture with present-day AI and agent systems while retaining explicit production-certification gates.
+The July 0.7.0 review catalogued 236 Joomla 6.1 Web Services routes across 36 resource bases and covered OCI, Compose and systemd deployment. The TypeScript server reached 0.8.1 with approved JCB editing and compilation. The native PHP suite integrates with Joomla permissions, while [JoomEngine Skills](https://github.com/joomengine/skills) and Playground MCP guide agents through building and testing extensions.
 
-## JoomEngine
+## JoomEngine container releases
 
 **[octoleo/joomengine](https://github.com/octoleo/joomengine)**  
 **Creator, lead architect and maintainer**
 
-The Docker image build system for Joomla Component Builder, expanding Joomla, PHP and runtime matrices into deterministic, versioned images. Its source documents hash-gated discovery, generated manifests, tag leadership and automated publication.
+The Docker image build system for Joomla Component Builder, expanding Joomla, PHP and runtime matrices into deterministic, versioned images. The build verifies package hashes, generates manifests and publishes standard and development images across architectures. The official Joomla entrypoint installs JCB and the optional native MCP package.
 
 JoomEngine demonstrates container build architecture, reproducibility, registry strategy, Bash-centred build logic and automated release delivery. The generated image contexts are part of the product and release system; they are not represented as hand-authored source volume.
 
@@ -102,17 +114,25 @@ JoomEngine demonstrates container build architecture, reproducibility, registry 
 
 A Python library for Bible-reference resolution, Scripture retrieval and Unicode-aware search, with bounded, checksum-verified caching, PyPI distribution and separate Query and Search service integration.
 
-Librarian demonstrates Python library architecture, multilingual and Unicode data handling, cache integrity, HTTP API integration, packaging and production hardening. It is part of the broader GetBible platform, where data pipelines, services, applications and distribution channels must agree on durable Scripture contracts.
+Librarian demonstrates Python library architecture, multilingual and Unicode data handling, cache integrity, HTTP API integration, packaging and production hardening. The 3.x series reduces metadata in search results. [GetBible API Manager](https://github.com/getbible/api) operates the data, query, search and MCP services behind the web reader, Telegram Mini App and [six-platform Flutter client](https://github.com/getbible/app).
 
-## Kumwe CMS
+## Kumwe App
 
-**[Kumwe/cms](https://github.com/kumwe/cms)**
+**[kumwe/app](https://github.com/kumwe/app)**
 
 **Principal architect, lead implementer and maintainer**
 
 Kumwe is a modern CMS and typed business application platform governed by one set of application rules. Managed pages, media, nested menus and publishing workflows share a runtime with typed business definitions and records, policies, approvals, reports, an isolated client portal, durable workers and scheduled automation.
 
 Its architecture projects the same services into the graphical administrator, portal, REST/OpenAPI, CLI and MCP interfaces. Signed extensions install into a compiled and verified runtime without rebuilding the application image; Doctrine DBAL supports MariaDB, MySQL and PostgreSQL behind one persistence boundary; Redis supplies cache, locking, rate limiting and coordination. The 13 August 2026 master snapshot contains 331 attributable commits across 2,054 unique paths. Changed-line volume includes generated and delivered artefacts and is not presented as manually typed source. The project is active, so no adoption, deployment-scale or production-certification claim is inferred beyond the published evidence.
+
+Kumwe App 2.0 RC4 integrates [Studio](https://github.com/kumwe/studio), a visual page builder, with [Producer](https://github.com/kumwe/producer), which renders saved designs in PHP. [Kumwe Engine](https://github.com/kumwe/engine) provides C++20 calculation and validation routines through a PHP binding. The team tests upgrades against populated installations so that saved designs and business records survive changes to the runtime.
+
+## OctoVault and workstation protection
+
+**[OctoVault](https://github.com/octoleo/octovault) · [OctoShield](https://github.com/octoleo/octoshield)**
+
+OctoVault separates encrypted working folders from independent encrypted backups. Its GNOME and command-line interfaces support backup, recovery and authorisation for sensitive actions. OctoShield applies workstation policies through reviewed changes that an operator can inspect and reverse.
 
 ## Official Joomla Docker Images
 
@@ -121,19 +141,23 @@ Its architecture projects the same services into the graphical administrator, po
 
 The official Joomla Docker image source covers versioned Dockerfiles, entrypoints, PHP configuration, build automation and supported runtime variants. Llewellyn’s role is maintained within an official collaborative project rather than claimed as sole ownership.
 
-An identity-aware audit dated 18 July 2026 records 185 attributable commits, with public activity current through 7 July 2026. This work provides independent evidence of sustained container maintenance, compatibility engineering, release responsibility and production distribution within the wider Joomla community.
+An identity-aware audit dated 18 July 2026 records 185 attributable commits, through 7 July 2026. Subsequent work covers generated image variants, development builds, release manifests, CI testing, optional PHP hardening and post-install commands. This work provides independent evidence of sustained container maintenance, compatibility engineering, release responsibility and production distribution within the wider Joomla community.
 
 # Current Engineering and Applied AI
 
 Llewellyn’s current work extends established architecture, automation and operational practice into intelligent systems, native integration and secure public-service applications.
 
-- **[GetBible Robot](https://github.com/getbible/robot)** — architect, principal implementer and maintainer of a hardened Telegram Scripture service and authenticated Mini App. Current source includes private interaction flows, bounded input handling, persistent translations, responsive and fullscreen reading, accessibility and reduced-motion behaviour, polling and webhook delivery, observability, systemd operation, Docker Compose and published 2.1.0 Linux AMD64 and ARM64 images.
-- **[GetBible Sword](https://github.com/getbible/sword)** — C/C++ and Zend/PHP extension integration over the released `getBibleSword` C ABI, exposing streamed PHP APIs without subprocess startup. Engineering evidence includes PIE packaging, PHPT coverage, pinned native dependencies and reproducible golden evidence.
+- **[GetBible Robot](https://github.com/getbible/robot)** — architect, principal implementer and maintainer of a hardened Telegram Scripture service and authenticated Mini App. Current source includes private interaction flows, bounded input handling, persistent translations, responsive and fullscreen reading, accessibility and reduced-motion behaviour, polling and webhook delivery, observability, systemd operation, Docker Compose and published 2.1.0 Linux AMD64 and ARM64 images. Readers can synchronise bookmarks and submit verses to moderated topics.
+- **[GetBible Sword](https://github.com/getbible/sword)** — C/C++ and Zend/PHP extension integration over the released `getBibleSword` C ABI, exposing streamed PHP APIs without subprocess startup. Engineering evidence includes PIE packaging, PHPT coverage, pinned native dependencies and repeatable output comparisons against the C++20 engine at 0.4.0.
 - **[GetBible Scripture](https://github.com/getbible/scripture)** — a modern PHP application layer over the native extension, using immutable, lazy Bible-domain objects, contract validation, snapshots, bounded locks, refresh and maintenance state, dependency injection, console commands and Joomla scheduled-task integration.
-- **[OpenCode Platform](https://github.com/vast-development-method/opencode-platform)** — a version-controlled platform for hardened OpenCode agent virtual machines on Incus. Six Ubuntu 24.04 image variants, manifest-owned policy, capacity-safe builds, credential and network boundaries, reproducible artefacts and controlled Joomla MCP integration demonstrate infrastructure-as-code for agent environments.
+- **[OpenCode Platform](https://github.com/vast-development-method/opencode-platform)** — a version-controlled platform for hardened OpenCode agent virtual machines on Incus. Six Ubuntu 24.04 image variants, manifest-owned policy, capacity-safe builds, credential and network boundaries, reproducible artefacts and remote native Joomla MCP support across all six variants. [Ductor](https://github.com/vast-development-method/ductor) provisions the supporting services and worker pools over SSH using Ansible.
 - **[Colibri Setup](https://github.com/vast-development-method/colibri-setup)** — an operator-focused toolkit for persistent CPU/NVMe-backed local inference while leaving the GPU available. Current capabilities include checksum verification and surgical repair, systemd lifecycle, multi-NVMe reads, CPU-only startup enforcement, Open WebUI integration and adaptive resource profiles capped at 80% of available RAM.
 - **[GetBible v3 Builder](https://github.com/getbible/v3_builder)** — a deterministic Python 3.12 pipeline that transforms SWORD modules into API v3 artefacts with token and span annotations, integrity hashes, contract testing and publication automation.
-- **[OctoLeo engineering suite](https://github.com/octoleo)** — ten authored Octo* repositories covering containerised Joomla operations, release packaging, Composer-package generation, ZIP-to-repository conversion, SHA-512 update metadata, repository synchronisation, Cloudflare security control, mail infrastructure diagnostics, process coordination and safe static infrastructure endpoints. Together they provide substantial current evidence of Bash, networking, security, delivery and operator-focused systems engineering.
+- **[OctoLeo engineering suite](https://github.com/octoleo)** — the original ten Octo tools cover containerised Joomla operations, release packaging, Composer-package generation, ZIP-to-repository conversion, SHA-512 update metadata, repository synchronisation, Cloudflare security control, mail infrastructure diagnostics, process coordination and safe static infrastructure endpoints. Together they provide substantial current evidence of Bash, networking, security, delivery and operator-focused systems engineering.
+- **[OctoSolar](https://github.com/octoleo/octosolar)** — combines Victron energy telemetry and Ecowitt weather readings to evaluate solar export rules, replay past decisions and test proposed changes before live operation.
+- **[ERP architecture](https://github.com/vast-development-method/odoo-doc)** — public specifications for business transactions, stock and financial posting, including [ERPNext](https://github.com/vast-development-method/erpnext-doc) and a [Southern African farm ERP design](https://github.com/vast-development-method/farm-erp-doc).
+- **[JoomChecker](https://github.com/octoleo/joomchecker)** — a PHP library, CLI and GitHub Action for inspecting Joomla extension packages before installation.
+- **[Public evidence index](https://llewellyn.vdm.io/evidence/)** — 191 distinct repository histories, including four team projects, and 22 detailed flagship studies.
 
 # Vast Development Method
 

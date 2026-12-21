@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -43,22 +44,31 @@ test("each project provides technical depth and direct HTTPS evidence", () => {
   }
 });
 
-test("the 13 flagship briefs preserve canonical order and interpretation limits", () => {
+test("the 22 flagship briefs preserve canonical order and interpretation limits", () => {
   const flagships = projects
     .filter((project) => project.flagship)
     .sort((left, right) => left.rank - right.rank);
 
-  assert.equal(flagships.length, 13);
+  assert.equal(flagships.length, 22);
   assert.deepEqual(
     flagships.map((project) => project.id),
     [
       "jcb",
+      "playground",
       "joomla-mcp",
+      "octovault",
+      "getbible-api",
+      "kumwe-cms",
+      "kumwe-studio",
+      "php-wasm",
       "octojoom",
       "joomengine-containers",
       "librarian",
-      "kumwe-cms",
       "joomla-docker",
+      "octosolar",
+      "kumwe-engine",
+      "ductor",
+      "erp-architecture",
       "robot",
       "sword",
       "scripture",
@@ -93,8 +103,8 @@ test("chronology, title, education limits, confidentiality and contact policy re
   assert.doesNotMatch(serialized, /GitBible version 2|Summon index/i);
 });
 
-test("the canonical repository record contains 108 unique, directly linked lineages", () => {
-  assert.equal(repositories.length, 108);
+test("the canonical repository record contains 191 unique, directly linked lineages", () => {
+  assert.equal(repositories.length, 191);
   assert.equal(
     new Set(repositories.map((repository) => repository.repository)).size,
     repositories.length,
@@ -107,15 +117,15 @@ test("the canonical repository record contains 108 unique, directly linked linea
       ),
     ),
     {
-      flagship: 13,
-      major: 24,
-      supporting: 35,
-      "historical / foundation": 36,
+      flagship: 22,
+      major: 47,
+      supporting: 83,
+      "historical / foundation": 39,
     },
   );
 
   for (const repository of repositories) {
-    assert.ok(repository.rank >= 1 && repository.rank <= 108);
+    assert.ok(repository.rank >= 1 && repository.rank <= repositories.length);
     assert.ok(repository.purpose.length > 20, `${repository.repository} needs meaningful purpose`);
     assert.ok(
       repository.significance.length > 20,
@@ -147,12 +157,21 @@ test("the canonical record includes the complete flagship repository order", () 
     flagships.map((repository) => repository.repository),
     [
       "joomengine/Joomla-Component-Builder",
-      "joomengine/joomla-mcp",
+      "joomengine/playground",
+      "joomengine/mcp_component",
+      "octoleo/octovault",
+      "getbible/api",
+      "kumwe/app",
+      "kumwe/studio",
+      "joomengine/php-wasm-int64",
       "octoleo/octojoom",
       "octoleo/joomengine",
       "getbible/librarian",
-      "Kumwe/cms",
       "joomla-docker/docker-joomla",
+      "octoleo/octosolar",
+      "kumwe/engine",
+      "vast-development-method/ductor",
+      "vast-development-method/odoo-doc",
       "getbible/robot",
       "getbible/sword",
       "getbible/scripture",
@@ -163,20 +182,20 @@ test("the canonical record includes the complete flagship repository order", () 
   );
 });
 
-test("Kumwe is current flagship evidence after the portfolio retirement", () => {
+test("Kumwe App preserves its historical audit and now covers RC4", () => {
   const kumweProject = projects.find((project) => project.id === "kumwe-cms");
-  const kumweRepository = repositories.find((repository) => repository.repository === "Kumwe/cms");
+  const kumweRepository = repositories.find((repository) => repository.repository === "kumwe/app");
   assert.ok(kumweProject);
   assert.equal(kumweProject.flagship, true);
   assert.equal(kumweProject.rank, 6);
   assert.equal(kumweProject.featured, true);
-  assert.equal(kumweProject.reviewedTo, "2026-08-13");
+  assert.equal(kumweProject.reviewedTo, "2026-12-21");
 
   assert.ok(kumweRepository);
   assert.equal(kumweRepository.tier, "flagship");
   assert.equal(kumweRepository.rank, 6);
   assert.equal(kumweRepository.projectId, "kumwe-cms");
-  assert.equal(kumweRepository.latestEvidence, "2026-08-13");
+  assert.equal(kumweRepository.latestEvidence, "2026-12-15");
   assert.equal(kumweRepository.metrics.commits, 331);
   assert.equal(kumweRepository.metrics.uniquePaths, 2054);
 });
@@ -194,4 +213,75 @@ test("Shell and native engineering evidence extends beyond the newest flagships"
   ]) {
     assert.ok(repositoryNames.has(repository), `${repository} is missing from the public record`);
   }
+});
+
+test("each flagship has one lead repository, matching rank and working evidence links", () => {
+  const ordered = projects.filter((project) => project.flagship);
+  assert.equal(profile.proof[2].value, String(repositories.length));
+  assert.equal(profile.proof[3].value, String(ordered.length));
+  for (const [index, row] of repositories.entries()) {
+    assert.equal(row.rank, index + 1);
+    assert.equal(row.url, "https://github.com/" + row.repository);
+    assert.ok(row.technologies.length, row.repository);
+    if (row.firstEvidence && row.latestEvidence)
+      assert.ok(row.firstEvidence <= row.latestEvidence, row.repository);
+    if (row.tier === "flagship") {
+      const project = ordered[index];
+      assert.equal(row.projectId, project.id);
+      assert.equal(project.rank, row.rank);
+      assert.equal(row.attribution, "individual");
+    }
+  }
+  for (const domain of profile.technologyDomains) {
+    for (const id of domain.evidence) assert.ok(projectIds.has(id), id);
+  }
+});
+
+test("aliases, forked demos and team delivery are counted once at the correct scope", () => {
+  const names = repositories.map((row) => row.repository.toLowerCase());
+  assert.equal(new Set(names).size, names.length);
+  const aliases = Object.fromEntries(
+    repositories.flatMap((row) => row.aliases.map((alias) => [alias, row.repository])),
+  );
+  assert.deepEqual(aliases, {
+    "Kumwe/cms": "kumwe/app",
+    "getbible/flutter": "getbible/app",
+    "Llewellynvdm/Joomla-Daily-Scripture": "trueChristian/Joomla-Daily-Scripture",
+  });
+  for (const alias of Object.keys(aliases)) assert.ok(!names.includes(alias.toLowerCase()));
+  assert.ok(names.every((name) => !name.startsWith("leading-playground/")));
+  assert.deepEqual(
+    repositories
+      .filter((r) => r.attribution === "team")
+      .map((r) => r.repository)
+      .sort(),
+    [
+      "getbible/sword-modules",
+      "octoleo/octoapate",
+      "octoleo/octork",
+      "vast-development-method/dolibarr-doc",
+    ],
+  );
+  for (const r of repositories) {
+    if (r.attribution === "team") assert.equal(r.metrics.commits, null);
+    if (r.metricBasis === "github") {
+      assert.ok(r.metrics.commits > 0);
+      assert.equal(r.metrics.changedLines, null);
+    }
+  }
+  for (const name of [
+    "vdm-io/Joomla-Docker-Fun",
+    "sermonindex/audio_api",
+    "Llewellynvdm/Joomla-Cost-Benefit-Projection",
+  ]) {
+    assert.equal(repositories.find((r) => r.repository === name)?.tier, "historical / foundation");
+  }
+});
+
+test("both published CVs match their Markdown sources and the full catalogue", () => {
+  execFileSync(process.execPath, ["scripts/sync-cvs.mjs", "--check"]);
+  const cv = readFileSync(new URL("../sources/Exhaustive_CV.md", import.meta.url), "utf8");
+  const catalogue = cv.split("<!-- catalogue:start -->")[1].split("<!-- catalogue:end -->")[0];
+  for (const row of repositories)
+    assert.equal(catalogue.split("](" + row.url + ")").length, 2, row.repository);
 });

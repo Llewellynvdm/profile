@@ -18,7 +18,8 @@
     "test": "node --test tests/data-integrity.test.mjs tests/interaction-logic.test.mjs",
     "test:dist": "node --test tests/static-output.test.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "validate": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:dist && npm run check:links"
+    "validate": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build && npm run test:dist && npm run check:links",
+    "sync:cvs": "node scripts/sync-cvs.mjs"
   },
   "dependencies": {
     "astro": "7.1.4"
